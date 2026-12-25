@@ -37,4 +37,4 @@ An open-source library of differentiable physics and robotics environments, grad
 
 Research on learning simulators and controllers for pressure-controlled ventilation, evaluated using an artificial lung.
 
-[Paper](https://arxiv.org/abs/2102.06779) · [Code (archived)](https://github.com/google/deluca-lung) · [Project](https://sites.google.com/view/gbrainprinceton/projects/ml-for-ventilation)
+[Paper](https://arxiv.org/abs/2102.06779) · [Code (archived)](https://github.com/google/deluca-lung) · [Project](/venti/) · [2021 competition](/deluca-lung-old/)
