@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#103436">
-<meta name="description" content="The public research archive of DeLuca, a JAX library for differentiable simulation and control. Read the paper, run the examples, and review corrections to the archived code.">
-<title>DeLuca — Differentiable simulation and control</title>
+<meta name="description" content="Explore online learning for control with DeLuca, a differentiable JAX library. Run 21 notebooks on planning, learning, adaptation and robustness, with links to the papers and books.">
+<title>DeLuca — Online Learning for Control</title>
 <style>
 :root{--ink:#103436;--teal:#036b61;--text:#3d5858;--page:#fbfaf6;--rule:#ced8d3;--gold:#f4b274;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
@@ -22,6 +22,7 @@ a:hover{text-decoration-thickness:2px}
 :target{scroll-margin-top:1.6rem}
 .wrap{width:min(69rem,90%);margin-inline:auto}
 .skip{position:fixed;top:-10em;left:1rem;background:white;padding:.8rem;z-index:2}
+.skip:not(:focus){clip-path:inset(50%)}
 .skip:focus{top:1rem}
 header{background:var(--ink);color:#fffcf5}
 header a{color:inherit}
@@ -44,6 +45,8 @@ nav{border-bottom:1px solid #416263;padding-block:1.05rem}
 .button:hover{background:#275354}
 .button:first-child:hover{background:#ffcb98}
 .arrow{font-weight:400;line-height:1;font-size:1.14em}
+.out{position:relative;display:inline-block;width:.66em;height:.66em;border-top:.105em solid currentColor;border-right:.105em solid currentColor;vertical-align:.02em;margin-inline:.12em;flex-shrink:0}
+.out:before{content:"";position:absolute;right:-.03em;top:-.047em;height:.1em;background:currentColor;width:.86em;transform-origin:right center;transform:rotate(-45deg)}
 figure{min-width:0}
 figure svg{width:100%;display:block;background:var(--ink)}
 figcaption{font-size:.88rem;text-align:center;color:#d5e6e1;margin-top:.5rem}
@@ -81,7 +84,41 @@ footer .wrap{padding-block:1.5rem;gap:1rem;flex-wrap:wrap;font-size:.92rem}
 footer a{color:#d9eae4}
 footer .links{margin:0}
 footer .links a{font-weight:400;font-size:inherit}
+#research .intro{max-width:49rem;margin-top:1rem;color:var(--text);font-size:1.07rem;text-wrap:pretty}
+.study{display:grid;grid-template-columns:1fr 1.13fr;align-items:center;gap:6%;margin-top:2.7rem}
+.study+.study{border-top:1px solid var(--rule);padding-top:2.7rem}
+.study h3{font:400 clamp(1.55rem,2.35vw,2.05rem)/1.18 var(--serif);letter-spacing:-.027em}
+.study .eyebrow{font-size:.75rem;color:var(--teal);margin-bottom:.65rem}
+.study p:not(.eyebrow){margin-top:.85rem;color:var(--text);text-wrap:pretty}
+.study .source{font-size:.94rem}
+.study .source a{font-weight:600}
+.study .links{margin-top:1.2rem;align-items:center;gap:1rem}
+.study .open{background:var(--teal);color:#fff;border-radius:.28rem;padding:.65rem 1rem;text-decoration:none}
+.study .open:hover{background:var(--ink)}
+.plot{border-block:1px solid #bccfc5;background:#ecf2ed;padding:1.5rem;min-width:0}
+.plot figcaption{text-align:left;font-size:.92rem;color:var(--text);margin:1rem 0 0}
+.plot .plot-title{font-size:.84rem;font-weight:650;color:var(--ink);margin:0;letter-spacing:.025em}
+.plot svg{background:none;margin:.65rem auto .85rem;overflow:visible}
+.plot fieldset{border:0;margin:0;padding:0;min-width:0}
+.plot legend{padding:0}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;position:relative;font-variant-numeric:tabular-nums}
+.paths input{position:absolute;width:1px;height:1px;opacity:0;bottom:1.25rem}
+.paths label{cursor:pointer;color:var(--ink);text-align:center;padding:.6rem .1rem;font-size:.86rem;line-height:1.5;border:1px solid #a1b6ae;border-radius:.35rem}
+.paths label strong,.paths label span{display:block}
+.paths label:hover{background:#dae9df}
+.paths input:checked+label{color:white;background:var(--ink);border-color:var(--ink)}
+.paths input:focus-visible+label{outline:3px solid #bd5514;outline-offset:3px}
+.paths svg{grid-row:1;grid-column:1/-1}
+.paths polyline{display:none}
+#run0:checked~svg .run0,#run1:checked~svg .run1,#run2:checked~svg .run2{display:block}
+.measure{margin-top:1.15rem}
+.measure div{display:flex;justify-content:space-between;align-items:baseline;font-size:.93rem;gap:.7rem}
+.measure b{font-variant-numeric:tabular-nums;font-size:1.06rem}
+.measure i{display:block;background:#d2dfd6;height:.8rem;margin-top:.25rem;border-radius:2px}
+.measure i::before{content:"";display:block;height:100%;background:var(--color);width:var(--pct);border-radius:inherit}
 @media(max-width:53rem){
+ .study{grid-template-columns:1fr;gap:1.65rem}
+ .study figure{width:100%;max-width:38rem;margin:auto}
  .hero{gap:2.1rem;grid-template-columns:1fr;padding-block:3rem 2.1rem}
  .hero figure{width:min(100%,26rem);margin-inline:auto}
  .description{max-width:38rem}
@@ -92,10 +129,14 @@ footer .links a{font-weight:400;font-size:inherit}
  .reading,.paper{grid-template-columns:1fr;gap:1.7rem}
 }
 @media(max-width:34rem){
+ .plot{padding:1.1rem .6rem}
+ .paths{gap:.3rem}
+ .paths label{font-size:clamp(.69rem,3.28vw,.86rem)}
  .wrap{width:88%}
+ .menu{gap:.5rem;font-size:.83rem}
  nav{flex-wrap:wrap;gap:.7rem}
  .brand{font-size:1rem}
- .menu{font-size:.9rem;justify-content:space-between;flex-basis:100%}
+ .menu{justify-content:space-between;flex-basis:100%;flex-wrap:wrap}
  .status .wrap{grid-template-columns:1fr}
  .status svg{display:none}
  .actions{gap:.65rem}
@@ -113,6 +154,8 @@ footer .links a{font-weight:400;font-size:inherit}
  header,.eyebrow,.description,.status{background:none;color:var(--ink)}
  .hero,.status .wrap,.reading,.paper{display:block}
  .hero,section{padding:1.2rem 0}
+ .study{break-inside:avoid}
+ .plot{print-color-adjust:exact}
  .reading h2,.paper h2{margin-bottom:1rem}
  h1{font-size:4rem}
  li,.example,.paper{break-inside:avoid}
@@ -132,8 +175,9 @@ footer .links a{font-weight:400;font-size:inherit}
     </svg>DeLuca
    </a>
    <div class="menu">
-    <a href="#example-notebooks">Examples</a>
-    <a href="#research">Research</a>
+    <a href="#research">Experiments</a>
+    <a href="#example-notebooks">Notebooks</a>
+    <a href="#reading">Reading</a>
     <a href="#citation">Cite</a>
    </div>
   </nav>
@@ -141,11 +185,11 @@ footer .links a{font-weight:400;font-size:inherit}
    <div>
     <p class="eyebrow">Research archive</p>
     <h1>DeLuca</h1>
-    <p class="lead">Differentiable simulation and control</p>
-    <p class="description">DeLuca is a Python library built on JAX. Differentiate through the dynamics of a simulated system to plan a trajectory, train a controller, or compare control algorithms.</p>
+    <p class="lead">Online Learning for Control</p>
+    <p class="description">How well can a controller learn as it acts? DeLuca brings online learning and regret minimization to differentiable simulations in JAX.</p>
     <div class="actions">
-     <a class="button" href="https://arxiv.org/abs/2102.09968">Read the paper <span class="arrow" aria-hidden="true">↗</span></a>
-     <a class="button" href="https://github.com/MinRegret/deluca">Browse code <span class="arrow" aria-hidden="true">↗</span></a>
+     <a class="button" href="#research">Explore experiments <span class="arrow" aria-hidden="true">↓</span></a>
+     <a class="button" href="https://github.com/MinRegret/deluca">Browse code <span class="arrow out" aria-hidden="true"></span></a>
     </div>
    </div>
    <figure>
@@ -203,72 +247,151 @@ footer .links a{font-weight:400;font-size:inherit}
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
     <path d="M2 4h20v5H2zM4 9v11h16V9m-11 4h6"/>
    </svg>
-   <p><strong>DeLuca is no longer maintained.</strong> The public archive includes corrections that can change experimental results. See the <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#scientific-reproducibility">reproducibility notes</a> or consult the <a href="https://github.com/MinRegret/deluca/tree/74ba003fb24cae78f86016f6e1de3aeeff25d89d">original research code</a>.</p>
+   <p><strong>DeLuca is no longer maintained.</strong> Read the <a href="https://arxiv.org/abs/2102.09968">DeLuca paper</a> for the original design. The public archive includes corrections that can change experimental results. See the <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#scientific-reproducibility">reproducibility notes</a> or consult the <a href="https://github.com/MinRegret/deluca/tree/74ba003fb24cae78f86016f6e1de3aeeff25d89d">original research code</a>.</p>
   </div>
  </div>
  <div class="wrap">
+  <section id="research" aria-labelledby="research-title">
+   <h2 id="research-title">Two sides of online control</h2>
+   <p class="intro">Who learns, the controller or the disturbance generator? In both cases, regret measures the gap to the best fixed policy in a chosen class, selected in hindsight. These small simulations illustrate the ideas behind the papers. The figures show results from the notebooks.</p>
+   <article class="study" id="obstacle-avoidance">
+    <div>
+     <p class="eyebrow">01 · Learning to steer</p>
+     <h3>Can a high reward hide a collision?</h3>
+     <p>A controller learns to steer around obstacles as gusts push it sideways. It uses the previous gust to correct its path. In the notebook, change the obstacle radius and compare the reward with the number of collisions.</p>
+     <p class="source"><a href="https://proceedings.mlr.press/v229/snyder23a.html">Online Learning for Obstacle Avoidance</a><br>David Snyder, Meghan Booker, Nathaniel Simon, Wenhan Xia, Daniel Suo, Elad Hazan and Anirudha Majumdar · CoRL 2023</p>
+     <div class="links">
+      <a class="open" href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/obstacle_avoidance.ipynb" aria-label="Open the obstacle avoidance notebook">Open notebook <span class="out" aria-hidden="true"></span></a>
+      <a href="https://proceedings.mlr.press/v229/snyder23a/snyder23a.pdf#page=2">Quadruped experiment · Fig. 1 <span class="out" aria-hidden="true"></span></a>
+     </div>
+    </div>
+    <figure class="plot">
+      <fieldset>
+       <legend class="plot-title">Choose a path to compare runs</legend>
+       <div class="paths">
+        <input type="radio" name="path" id="run0" checked>
+        <label for="run0"><strong>Seed 0</strong><span>153.74 reward</span><span>1 disc hit</span></label>
+        <input type="radio" name="path" id="run1">
+        <label for="run1"><strong>Seed 1</strong><span>154.54 reward</span><span>0 discs hit</span></label>
+        <input type="radio" name="path" id="run2">
+        <label for="run2"><strong>Centerline</strong><span>111.07 reward</span><span>5 discs hit</span></label>
+        <svg viewBox="0 0 520 160" role="img" aria-label="Path from left to right through five rows of obstacles. Seed 0 crosses a disc in the first row. Seed 1 clears the course. The centerline controller hits five discs.">
+         <path d="M20 80H500" fill="none" stroke="#778e86" stroke-dasharray="4 6"/>
+         <g fill="#bbcfc6" stroke="#62817b" stroke-width="1.2">
+          <circle cx="68" cy="128" r="11.04"/>
+          <circle cx="68" cy="80" r="11.04"/>
+          <circle cx="68" cy="32" r="11.04"/>
+          <circle cx="164" cy="128" r="11.04"/>
+          <circle cx="164" cy="80" r="11.04"/>
+          <circle cx="164" cy="32" r="11.04"/>
+          <circle cx="260" cy="128" r="11.04"/>
+          <circle cx="260" cy="80" r="11.04"/>
+          <circle cx="260" cy="32" r="11.04"/>
+          <circle cx="356" cy="128" r="11.04"/>
+          <circle cx="356" cy="80" r="11.04"/>
+          <circle cx="356" cy="32" r="11.04"/>
+          <circle cx="452" cy="128" r="11.04"/>
+          <circle cx="452" cy="80" r="11.04"/>
+          <circle cx="452" cy="32" r="11.04"/>
+         </g>
+         <polyline class="run0" fill="none" stroke="#af4718" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="20,80.00 26,68.00 32,55.14 38,51.58 44,53.09 50,53.96 56,54.07 62,53.52 68,53.14 74,79.80 80,92.63 86,100.60 92,105.14 98,108.53 104,81.33 110,68.20 116,61.40 122,57.87 128,56.38 134,56.23 140,56.72 146,57.12 152,56.86 158,55.79 164,54.17 170,52.60 176,51.72 182,51.85 188,52.92 194,54.42 200,55.71 206,56.32 212,56.14 218,55.49 224,54.95 230,55.02 236,55.88 242,57.30 248,58.69 254,59.44 260,59.17 266,57.96 272,56.28 278,54.80 284,54.02 290,54.10 296,54.76 302,55.42 308,55.55 314,54.93 320,53.76 326,52.56 332,51.96 338,52.34 344,53.66 350,55.45 356,57.05 362,57.91 368,57.85 374,57.13 380,56.29 386,55.90 392,56.23 398,57.15 404,58.15 410,58.63 416,58.18 422,56.83 428,55.01 434,53.37 440,52.49 446,52.60 452,53.45 458,54.51 464,55.18 470,55.14 476,54.47 482,53.63 488,53.23 494,53.68 500,54.99"/>
+         <polyline class="run1" fill="none" stroke="#00685d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="20,80.00 26,62.96 32,52.87 38,51.67 44,53.13 50,53.98 56,54.07 62,53.53 68,53.14 74,53.47 80,55.53 86,83.91 92,97.63 98,76.89 104,67.09 110,61.79 116,58.52 122,56.57 128,55.80 134,55.97 140,56.60 146,57.07 152,56.84 158,55.78 164,54.16 170,52.60 176,51.72 182,51.85 188,52.92 194,54.42 200,55.71 206,56.32 212,56.14 218,55.49 224,54.95 230,55.02 236,55.88 242,57.30 248,58.69 254,59.44 260,59.17 266,57.96 272,56.28 278,54.80 284,54.02 290,54.10 296,54.76 302,55.42 308,55.55 314,54.93 320,53.76 326,52.56 332,51.96 338,52.34 344,53.66 350,55.45 356,57.05 362,57.91 368,57.85 374,57.13 380,56.29 386,55.90 392,56.23 398,57.15 404,58.15 410,58.63 416,58.18 422,56.83 428,55.01 434,53.37 440,52.49 446,52.60 452,53.45 458,54.51 464,55.18 470,55.14 476,54.47 482,53.63 488,53.23 494,53.68 500,54.99"/>
+         <polyline class="run2" fill="none" stroke="#48566e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="20,80.00 26,78.08 32,76.48 38,75.82 44,75.88 50,75.98 56,75.46 62,74.14 68,72.41 74,71.13 80,71.15 86,72.90 92,76.15 98,80.08 104,83.59 110,85.86 116,86.60 122,86.22 128,85.51 134,85.22 140,85.67 146,86.57 152,87.18 158,86.67 164,84.60 170,81.18 176,77.21 182,73.78 188,71.75 194,71.43 200,72.44 206,73.95 212,75.13 218,75.54 224,75.37 230,75.29 236,76.08 242,78.21 248,81.51 254,85.23 260,88.31 266,89.88 272,89.60 278,87.88 284,85.55 290,83.53 296,82.37 302,81.99 308,81.78 314,80.97 320,79.07 326,76.16 332,72.95 338,70.43 344,69.48 350,70.42 356,72.86 362,75.92 368,78.62 374,80.33 380,81.02 386,81.25 392,81.79 398,83.20 404,85.47 410,87.99 416,89.81 422,90.09 428,88.53 434,85.48 440,81.86 446,78.70 452,76.72 458,75.99 464,76.01 470,75.98 476,75.29 482,73.83 488,72.12 494,71.02 500,71.34"/>
+        </svg>
+       </div>
+      </fieldset>
+      <figcaption>Same gusts, different random seeds. The two learned paths earn nearly equal rewards, yet one crosses a disc in the first row.</figcaption>
+     </figure>
+   </article>
+   <article class="study" id="adversarial-disturbances">
+    <div>
+     <p class="eyebrow">02 · Testing robustness</p>
+     <h3>Can a learned disturbance beat random noise?</h3>
+     <p>Now the learner chooses the disturbance. It observes past commands and learns which way to push to increase the controller’s cost. The notebook solves a one-dimensional version of the paper’s trust region problem.</p>
+     <p class="source"><a href="https://proceedings.mlr.press/v144/ghai21a.html">Generating Adversarial Disturbances for Controller Verification</a><br>Udaya Ghai, David Snyder, Anirudha Majumdar and Elad Hazan · L4DC 2021</p>
+     <div class="links">
+      <a class="open" href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/adversarial_disturbances.ipynb" aria-label="Open the adversarial disturbances notebook">Open notebook <span class="out" aria-hidden="true"></span></a>
+      <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#two-experiments-in-online-learning">Results and limits <span class="out" aria-hidden="true"></span></a>
+     </div>
+    </div>
+    <figure class="plot">
+      <div class="plot-title">Mean controller cost over 240 steps</div>
+      <div class="measure"><div><span>Random signs (expected)</span><b>0.9284</b></div><i style="--pct:42.198%;--color:#667d85" aria-hidden="true"></i></div>
+      <div class="measure"><div><span>Online generator</span><b>1.9747</b></div><i style="--pct:89.761%;--color:#036b61" aria-hidden="true"></i></div>
+      <div class="measure"><div><span>Best fixed gain in hindsight</span><b>2.0369</b></div><i style="--pct:92.585%;--color:#aa501b" aria-hidden="true"></i></div>
+      <figcaption>Higher cost means a stronger disturbance. In this run, the learned generator more than doubles the expected cost of random signs at the same energy.</figcaption>
+     </figure>
+   </article>
+  </section>
   <section id="example-notebooks" aria-labelledby="examples-title">
    <div class="heading">
-    <h2 id="examples-title">Example notebooks</h2>
-    <a href="https://github.com/MinRegret/deluca/blob/dev/CONTRIBUTING.md#run-the-checks">Set up Python 3.12 <span aria-hidden="true">↗</span></a>
+    <h2 id="examples-title">More notebooks</h2>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/CONTRIBUTING.md#run-the-checks">Set up Python 3.12 <span class="out" aria-hidden="true"></span></a>
    </div>
    <div class="examples" id="example-without-derivatives">
     <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/envs/classic/PlanarQuadrotor_ilqr.ipynb">
      <svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <g transform="rotate(-12 36 23)"><path d="M12 23h14m20 0h14M12 23V13m48 10V13M2 13h20m28 0h20M26 19h20l-4 10H30ZM30 29l-6 9h-4m22-9 6 9h4"/><circle cx="36" cy="24" r="2" fill="#c86218" stroke="none"/></g>
      </svg>
-     <h3>Planar quadrotor <span class="arrow" aria-hidden="true">↗</span></h3>
-     <p>Recreate the flight above with iterative LQR and compare it with a zero-thrust simulation.</p>
-    </a>
-    <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/pendulum_ilqr.ipynb">
-     <svg viewBox="0 0 58 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-      <path d="M17 5h22m-11 0 16 24"/><path d="M10 31Q27 42 43 32" stroke-dasharray="2 5"/><circle cx="46" cy="33" r="5" fill="#c86218" stroke="none"/><circle cx="28" cy="5" r="3" fill="#fbfaf6"/>
-     </svg>
-     <h3>Pendulum <span class="arrow" aria-hidden="true">↗</span></h3>
-     <p>Optimize the torque sequence and check that replaying it with a JAX scan gives the same costs.</p>
+     <h3>Planning <span class="arrow out" aria-hidden="true"></span></h3>
+     <p>Plan the quadrotor flight above with iterative LQR and compare it with a zero-thrust simulation.</p>
     </a>
     <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/LDS_DRC.ipynb">
      <svg viewBox="0 0 66 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
       <path d="M3 24C13-14 23 62 33 24S53 62 63 24"/><path d="M3 24C15-1 24 31 33 24S54 27 63 24" stroke="#c86218"/>
      </svg>
-     <h3>Disturbance response <span class="arrow" aria-hidden="true">↗</span></h3>
-     <p>Compare three controllers on the same linear system under a sinusoidal disturbance.</p>
+     <h3>Learning <span class="arrow out" aria-hidden="true"></span></h3>
+     <p>Learn a response to a sinusoidal disturbance and compare three controllers on the same linear system.</p>
+    </a>
+    <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/LDS_Adaptive.ipynb">
+     <svg viewBox="0 0 70 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 36C10 36 9 14 17 14S26 36 34 36V9C42 9 40 32 48 32S55 21 66 21"/><path d="M34 3V45" stroke-dasharray="3 4" stroke="#c86218"/>
+     </svg>
+     <h3>Adaptation <span class="arrow out" aria-hidden="true"></span></h3>
+     <p>Switch the dynamics halfway through a run. Compare adaptive control with a controller that keeps its original model.</p>
     </a>
    </div>
    <div class="links">
-    <a href="https://github.com/MinRegret/deluca/tree/dev/examples">All 19 notebooks <span aria-hidden="true">↗</span></a>
-    <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md">What the tests check <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/pendulum_ilqr.ipynb">Pendulum planning <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/LDS_GPC.ipynb">GPC on a switching system <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/tree/dev/examples">All 21 notebooks <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md">What the tests check <span class="out" aria-hidden="true"></span></a>
    </div>
   </section>
-  <section id="research" class="reading" aria-labelledby="research-title">
-   <h2 id="research-title">Related research</h2>
+  <section id="reading" class="reading" aria-labelledby="reading-title">
+   <h2 id="reading-title">Books and applications</h2>
    <ul>
     <li>
-     <h3><a href="https://proceedings.mlr.press/v139/agarwal21b.html">A Regret Minimization Approach to Iterative Learning Control <span aria-hidden="true">↗</span></a></h3>
+     <h3><a href="https://www.ehazan.com/control/">Introduction to Online Control <span class="out" aria-hidden="true"></span></a></h3>
+     <p>Elad Hazan and Karan Singh define regret for control in <a href="https://www.ehazan.com/control/Online-Control-v1.3.pdf#page=81">Chapter 6</a>. <a href="https://www.ehazan.com/control/Online-Control-v1.3.pdf#page=89">Chapter 7</a> develops the disturbance-action policies behind the steering example. The second notebook reverses the roles of actions and disturbances.</p>
+     <a class="code-link" href="https://www.ehazan.com/control/tutorials/#experiments">Tutorials <span class="out" aria-hidden="true"></span></a>
+    </li>
+    <li>
+     <h3><a href="https://www.ehazan.com/oco/">Introduction to Online Convex Optimization <span class="out" aria-hidden="true"></span></a></h3>
+     <p>Both learners use Follow the Perturbed Leader. Elad Hazan’s chapter on regret minimization with an oracle explains the optimization step. The steering example searches a grid of 317 policies. The disturbance generator compares two endpoints.</p>
+     <a class="code-link" href="https://arxiv.org/pdf/1909.05207v4#page=239">Chapter 14 <span class="out" aria-hidden="true"></span></a>
+    </li>
+    <li>
+     <h3><a href="https://proceedings.mlr.press/v139/agarwal21b.html">A Regret Minimization Approach to Iterative Learning Control <span class="out" aria-hidden="true"></span></a></h3>
      <p>Agarwal et al. · ICML 2021. Experiments with repeated control tasks on a simulated arm and quadrotor.</p>
-     <a class="code-link" href="https://github.com/MinRegret/deluca-igpc" aria-label="Iterative learning control code on GitHub">Code <span aria-hidden="true">↗</span></a>
+     <a class="code-link" href="https://github.com/MinRegret/deluca-igpc" aria-label="Iterative learning control code on GitHub">Code <span class="out" aria-hidden="true"></span></a>
     </li>
     <li>
-     <h3><a href="https://arxiv.org/abs/2102.06779">Machine Learning for Mechanical Ventilation Control <span aria-hidden="true">↗</span></a></h3>
+     <h3><a href="https://arxiv.org/abs/2102.06779">Machine Learning for Mechanical Ventilation Control <span class="out" aria-hidden="true"></span></a></h3>
      <p>Suo et al. · 2021. The experiments used an artificial lung. The archived models are for research only.</p>
-     <a class="code-link" href="https://github.com/MinRegret/deluca-lung" aria-label="Mechanical ventilation control code on GitHub">Code <span aria-hidden="true">↗</span></a>
+     <a class="code-link" href="https://github.com/MinRegret/deluca-lung" aria-label="Mechanical ventilation control code on GitHub">Code <span class="out" aria-hidden="true"></span></a>
     </li>
     <li>
-     <h3><a href="https://www.ehazan.com/control/">Introduction to Online Control <span aria-hidden="true">↗</span></a></h3>
-     <p>Elad Hazan and Karan Singh’s textbook on the theory behind online control.</p>
-     <a class="code-link" href="https://www.ehazan.com/control/tutorials/#experiments">Tutorials <span aria-hidden="true">↗</span></a>
-    </li>
-    <li>
-     <h3><a href="https://www.ehazan.com/LeanRegret/">LeanRegret <span aria-hidden="true">↗</span></a></h3>
+     <h3><a href="https://www.ehazan.com/LeanRegret/">LeanRegret <span class="out" aria-hidden="true"></span></a></h3>
      <p>Explore machine-checked proofs of results from the control book in Lean 4.</p>
-     <a class="code-link" href="https://github.com/eladhazan/LeanRegret" aria-label="LeanRegret code on GitHub">Code <span aria-hidden="true">↗</span></a>
+     <a class="code-link" href="https://github.com/eladhazan/LeanRegret" aria-label="LeanRegret code on GitHub">Code <span class="out" aria-hidden="true"></span></a>
     </li>
    </ul>
   </section>
   <section id="citation" class="paper" aria-labelledby="citation-title">
    <h2 id="citation-title">Cite DeLuca</h2>
    <div>
-    <h3><a href="https://arxiv.org/abs/2102.09968">Deluca — A Differentiable Control Library: Environments, Methods, and Benchmarking <span aria-hidden="true">↗</span></a></h3>
+    <h3><a href="https://arxiv.org/abs/2102.09968">Deluca — A Differentiable Control Library: Environments, Methods, and Benchmarking <span class="out" aria-hidden="true"></span></a></h3>
     <p>Paula Gradu, John Hallman, Daniel Suo, Alex Yu, Naman Agarwal, Udaya Ghai, Karan Singh, Cyril Zhang, Anirudha Majumdar, and Elad Hazan.</p>
     <p>NeurIPS 2020 workshop · arXiv:2102.09968 (2021)</p>
     <details>
