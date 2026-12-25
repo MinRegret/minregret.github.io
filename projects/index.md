@@ -31,7 +31,7 @@ Memory-efficient prediction using orthogonal polynomials, with a second-order ex
 
 An open-source library of differentiable physics and robotics environments, gradient-based control methods, and benchmarks.
 
-[Paper](https://arxiv.org/abs/2102.09968) · [Code](https://github.com/google/deluca)
+[Paper](https://arxiv.org/abs/2102.09968) · [Code (archived)](https://github.com/MinRegret/deluca)
 
 ### Venti: learning for mechanical ventilator control
 
