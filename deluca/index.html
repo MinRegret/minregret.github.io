@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103436">
+<meta name="description" content="The public research archive of DeLuca, a JAX library for differentiable simulation and control. Read the paper, run the examples, and review corrections to the archived code.">
+<title>DeLuca — Differentiable simulation and control</title>
+<style>
+:root{--ink:#103436;--teal:#036b61;--text:#3d5858;--page:#fbfaf6;--rule:#ced8d3;--gold:#f4b274;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:1rem/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+h1,h2,h3,p,figure,ul,pre{margin:0}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.042em}
+h1{font-size:clamp(5rem,9.2vw,8.4rem);line-height:1}
+h2{font-size:clamp(2rem,3.35vw,2.9rem)}
+h3{font-size:1.16rem;line-height:1.35;letter-spacing:-.015em}
+a{color:var(--teal);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c86218;outline-offset:5px}
+:target{scroll-margin-top:1.6rem}
+.wrap{width:min(69rem,90%);margin-inline:auto}
+.skip{position:fixed;top:-10em;left:1rem;background:white;padding:.8rem;z-index:2}
+.skip:focus{top:1rem}
+header{background:var(--ink);color:#fffcf5}
+header a{color:inherit}
+nav,.brand,.menu,.actions,.heading,footer .wrap{display:flex;align-items:center;gap:1rem}
+nav,.heading,footer .wrap{justify-content:space-between}
+nav{border-bottom:1px solid #416263;padding-block:1.05rem}
+.brand,.menu a,.button,footer a{text-decoration:none}
+.brand{font-weight:650;letter-spacing:-.03em;font-size:1.14rem;gap:.6rem}
+.brand svg{width:2.2rem}
+.menu{gap:clamp(1rem,3.4vw,2.5rem);font-size:.94rem}
+.menu a:hover,footer a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.13fr 1fr;gap:6%;align-items:center;padding:clamp(3rem,4.7vw,5rem) 0}
+.eyebrow{font:600 .78rem/1.5 ui-monospace,"Courier New",monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);display:flex;gap:.8rem;align-items:center;margin-bottom:1rem}
+.eyebrow::before{content:"";display:inline-block;width:2.25rem;height:2px;background:currentColor}
+.lead{font:400 clamp(1.5rem,2.7vw,2.1rem)/1.24 var(--serif);letter-spacing:-.024em;margin-top:.65rem}
+.description{font-size:1.07rem;line-height:1.6;margin-top:1.25rem;color:#d5e6e1;max-width:29rem;text-wrap:pretty}
+.actions{gap:.875rem;flex-wrap:wrap;margin-top:1.8rem}
+.button{font-weight:600;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:.9rem;padding:.85rem 1.23rem;border:1px solid #8eb0ac;border-radius:.28rem}
+.button:first-child{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.button:hover{background:#275354}
+.button:first-child:hover{background:#ffcb98}
+.arrow{font-weight:400;line-height:1;font-size:1.14em}
+figure{min-width:0}
+figure svg{width:100%;display:block;background:var(--ink)}
+figcaption{font-size:.88rem;text-align:center;color:#d5e6e1;margin-top:.5rem}
+.status{background:#e5efe9;border-bottom:1px solid #c7dbd3}
+.status .wrap{display:grid;grid-template-columns:auto 1fr;gap:1rem;padding-block:1.38rem;align-items:start}
+.status svg{width:1.5rem;margin-top:.16rem}
+.status a{font-weight:600}
+section{padding-block:clamp(2.65rem,5vw,4.5rem);border-bottom:1px solid var(--rule)}
+.heading{margin-bottom:2.15rem;flex-wrap:wrap;gap:.8rem}
+.heading a,.links a{font-size:.97rem;font-weight:600}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.example{display:block;color:var(--ink);text-decoration:none;border-top:2px solid var(--teal);padding-top:1.15rem}
+.example svg{height:2.7rem;color:var(--teal);display:block;margin-bottom:1rem}
+.example h3{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.example .arrow{color:var(--teal)}
+.example:hover h3{text-decoration:underline;text-underline-offset:.23em}
+.example p,.reading p,.paper p{margin-top:.65rem;color:var(--text);text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;column-gap:1.65rem;row-gap:.6rem;margin-top:2.1rem}
+.reading,.paper{display:grid;grid-template-columns:1fr 2.1fr;gap:2rem}
+.reading ul{list-style:none;padding:0;display:grid;gap:1.55rem}
+.reading li{display:grid;grid-template-columns:1fr auto;column-gap:1.35rem;align-items:baseline}
+.reading p{grid-row:2;grid-column:1/-1;margin-top:.3rem;font-size:.97rem}
+.reading h3 a,.paper h3 a{color:var(--ink);text-decoration:none}
+.reading h3 a:hover,.paper h3 a:hover{color:var(--teal);text-decoration:underline}
+.reading .code-link{font-size:.92rem;font-weight:600;white-space:nowrap}
+.paper{border:0}
+.paper h3{font:400 clamp(1.35rem,2.4vw,1.85rem)/1.3 var(--serif);letter-spacing:-.025em}
+.paper div{min-width:0}
+details{margin-top:1.5rem;border-block:1px solid var(--rule)}
+summary{padding:.85rem 0;font-weight:600;cursor:pointer;color:var(--teal)}
+summary:hover{text-decoration:underline;text-underline-offset:.25rem}
+pre{font:.87rem/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:1.1rem;background:#e7eeea;margin-bottom:1rem}
+footer{color:#d9eae4;background:var(--ink)}
+footer .wrap{padding-block:1.5rem;gap:1rem;flex-wrap:wrap;font-size:.92rem}
+footer a{color:#d9eae4}
+footer .links{margin:0}
+footer .links a{font-weight:400;font-size:inherit}
+@media(max-width:53rem){
+ .hero{gap:2.1rem;grid-template-columns:1fr;padding-block:3rem 2.1rem}
+ .hero figure{width:min(100%,26rem);margin-inline:auto}
+ .description{max-width:38rem}
+ .examples{grid-template-columns:1fr;gap:1.45rem}
+ .example{display:grid;grid-template-columns:3.7rem 1fr;gap:0 1rem}
+ .example svg{grid-row:1/3;max-width:100%}
+ .example p{grid-column:2;margin-top:.3rem}
+ .reading,.paper{grid-template-columns:1fr;gap:1.7rem}
+}
+@media(max-width:34rem){
+ .wrap{width:88%}
+ nav{flex-wrap:wrap;gap:.7rem}
+ .brand{font-size:1rem}
+ .menu{font-size:.9rem;justify-content:space-between;flex-basis:100%}
+ .status .wrap{grid-template-columns:1fr}
+ .status svg{display:none}
+ .actions{gap:.65rem}
+ .button{font-size:.93rem;gap:.5rem;padding-inline:.85rem}
+ .reading li{display:block}
+ .reading .code-link{display:inline-block;margin-top:.45rem}
+ .example{grid-template-columns:1fr}
+ .example p{grid-column:1}
+ .example svg{height:2.25rem;margin-bottom:.8rem}
+ .links{column-gap:1rem}
+}
+@media print{
+ body{background:white}
+ nav,.hero figure,.actions,footer,.status svg,.example svg{display:none}
+ header,.eyebrow,.description,.status{background:none;color:var(--ink)}
+ .hero,.status .wrap,.reading,.paper{display:block}
+ .hero,section{padding:1.2rem 0}
+ .reading h2,.paper h2{margin-bottom:1rem}
+ h1{font-size:4rem}
+ li,.example,.paper{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header id="top">
+ <div class="wrap">
+  <nav aria-label="Main">
+   <a class="brand" href="#top" aria-label="DeLuca home">
+    <svg viewBox="0 0 42 36" aria-hidden="true" fill="none" stroke-linecap="round" stroke-width="2.7">
+     <path d="M3 31C6 4 14 0 20 14S28 30 39 7" stroke="#f4b274"/>
+     <path d="M3 31C10 27 11 24 20 14S32 10 39 7" stroke="#a3d6c6"/>
+     <circle cx="3" cy="31" r="2.9" fill="#fff"/><circle cx="39" cy="7" r="2.9" fill="#fff"/>
+    </svg>DeLuca
+   </a>
+   <div class="menu">
+    <a href="#example-notebooks">Examples</a>
+    <a href="#research">Research</a>
+    <a href="#citation">Cite</a>
+   </div>
+  </nav>
+  <div class="hero" id="reinforcement-learning-with-derivatives">
+   <div>
+    <p class="eyebrow">Research archive</p>
+    <h1>DeLuca</h1>
+    <p class="lead">Differentiable simulation and control</p>
+    <p class="description">DeLuca is a Python library built on JAX. Differentiate through the dynamics of a simulated system to plan a trajectory, train a controller, or compare control algorithms.</p>
+    <div class="actions">
+     <a class="button" href="https://arxiv.org/abs/2102.09968">Read the paper <span class="arrow" aria-hidden="true">↗</span></a>
+     <a class="button" href="https://github.com/MinRegret/deluca">Browse code <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+   </div>
+   <figure>
+    <!-- Positions and attitudes from the default PlanarQuadrotor notebook, ten iLQR iterations. -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 388" role="img" aria-labelledby="flight-title flight-desc">
+<title id="flight-title">Planar quadrotor trajectory from the DeLuca example</title>
+<desc id="flight-desc">An iLQR plan moves a simulated quadrotor from (1, 1) toward (0, 0). The line traces all 100 transitions. The final position is approximately (0.023, 0.015). Aircraft symbols indicate orientation and are not to scale.</desc>
+<defs>
+ <pattern id="grid" x="12.5" y="47" width="71.5" height="71.5" patternUnits="userSpaceOnUse">
+  <path d="M0 71.5V0H71.5" fill="none" stroke="#4e787a" stroke-width="1"/>
+  <path d="M35.75 0v71.5M0 35.75h71.5" stroke="#315758" stroke-width=".6" stroke-dasharray="2 4"/>
+ </pattern>
+ <g id="vehicle" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#e6f8ed" fill="#103436" stroke-width="2">
+   <path d="M-10 6l-7 12h-7M10 6l7 12h7"/>
+   <path d="M-44-2H44V2H-44Z" fill="#b9d9ca"/>
+   <path d="M-41-2v-11m82 0v11" stroke-width="3"/>
+   <path d="M-50 -14h18m-9-2v4m82-4v4m-9-2h18"/>
+   <path d="M-16-4l6-5h20l6 5-3 10-7 3H-6l-7-3Z"/>
+  </g>
+  <g fill="#f4b274"><rect x="-47" y="-8" width="12" height="7" rx="2"/><rect x="35" y="-8" width="12" height="7" rx="2"/><circle r="3.6"/></g>
+  <g stroke="#9bd9c6" stroke-width="1.5" fill="none">
+   <ellipse cx="-41" cy="-14" rx="21" ry="3.4"/><ellipse cx="41" cy="-14" rx="21" ry="3.4"/>
+  </g>
+ </g>
+</defs>
+<rect x="15" y="8" width="442" height="352" fill="url(#grid)"/>
+<g fill="none" stroke="#759b99" stroke-width="1.2">
+ <path d="M84 12v321h372"/><path d="M80 47h8M80 190h8M227 329v8m143-8v8"/>
+</g>
+<polyline fill="none" stroke="#f4b274" stroke-width="3" stroke-linejoin="round" points="370.0,47.0 370.0,47.0 370.0,59.5 370.0,77.0 369.6,92.1 368.4,104.7 366.4,115.6 363.4,125.3 359.6,134.2 355.0,142.8 349.6,151.0 343.5,159.0 336.7,166.8 329.4,174.5 321.7,181.9 313.6,189.1 305.2,196.1 296.6,202.8 287.9,209.2 279.2,215.4 270.5,221.2 261.9,226.7 253.4,232.0 245.2,237.0 237.1,241.7 229.3,246.1 221.8,250.4 214.6,254.4 207.7,258.2 201.1,261.8 194.8,265.3 188.9,268.5 183.2,271.7 177.9,274.6 172.8,277.4 168.0,280.1 163.5,282.7 159.3,285.1 155.3,287.4 151.5,289.6 148.0,291.7 144.7,293.7 141.6,295.6 138.6,297.4 135.9,299.1 133.3,300.8 130.8,302.3 128.5,303.8 126.3,305.2 124.2,306.6 122.3,307.8 120.5,309.0 118.7,310.2 117.1,311.3 115.5,312.3 114.0,313.3 112.6,314.2 111.3,315.1 110.0,316.0 108.8,316.8 107.7,317.6 106.6,318.3 105.5,319.0 104.6,319.6 103.6,320.2 102.7,320.8 101.9,321.4 101.1,321.9 100.3,322.4 99.6,322.9 98.9,323.3 98.3,323.8 97.7,324.2 97.1,324.5 96.5,324.9 96.0,325.2 95.5,325.5 95.1,325.8 94.6,326.1 94.2,326.4 93.9,326.6 93.5,326.9 93.2,327.1 92.8,327.3 92.6,327.5 92.3,327.6 92.0,327.8 91.8,327.9 91.6,328.1 91.4,328.2 91.2,328.3 91.1,328.4 91.0,328.5 90.8,328.6 90.7,328.6 90.7,328.7 90.6,328.7 90.5,328.8 90.5,328.8 90.5,328.8 90.5,328.8"/>
+<g fill="#f4b274"><circle cx="370.0" cy="47.0" r="2.8"/><circle cx="368.4" cy="104.7" r="2.8"/><circle cx="349.6" cy="151.0" r="2.8"/><circle cx="313.6" cy="189.1" r="2.8"/><circle cx="270.5" cy="221.2" r="2.8"/><circle cx="229.3" cy="246.1" r="2.8"/><circle cx="194.8" cy="265.3" r="2.8"/><circle cx="168.0" cy="280.1" r="2.8"/><circle cx="148.0" cy="291.7" r="2.8"/><circle cx="133.3" cy="300.8" r="2.8"/><circle cx="122.3" cy="307.8" r="2.8"/></g>
+<g fill="#c7ded9" font-size="14" font-family="Arial, sans-serif">
+ <text x="33" y="52">1.0</text><text x="33" y="195">0.5</text><text x="45" y="338">0</text>
+ <text x="215" y="364">0.5</text><text x="359" y="364">1.0</text>
+ <text x="442" y="364" font-size="18" font-style="italic">x</text><text x="50" y="22" font-size="18" font-style="italic">y</text>
+</g>
+<g font-size="16" font-family="Arial, sans-serif" fill="#f9e3c2">
+ <text x="201" y="52">Start</text>
+ <path d="M247 47h48M84 317v-76h28" stroke="#d8b590" fill="none" stroke-dasharray="3 4"/>
+ <text x="120" y="246">Target</text>
+</g>
+<use href="#vehicle" transform="translate(370.0 47.0) rotate(-0.00) scale(1)" opacity="1"/><use href="#vehicle" transform="translate(349.6 151.0) rotate(-4.98) scale(0.79)" opacity="0.86"/><use href="#vehicle" transform="translate(270.5 221.2) rotate(1.13) scale(0.69)" opacity="0.7"/><use href="#vehicle" transform="translate(168.0 280.1) rotate(2.10) scale(0.58)" opacity="0.58"/>
+<circle cx="84" cy="333" r="13" fill="none" stroke="#f4b274" stroke-width="1.6"/>
+<circle cx="84" cy="333" r="4.5" fill="#f4b274"/>
+</svg>
+    <figcaption>Planar quadrotor · 100 simulated steps with iLQR</figcaption>
+   </figure>
+  </div>
+ </div>
+</header>
+<main id="content">
+ <div class="status" id="getting-started">
+  <div class="wrap">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+    <path d="M2 4h20v5H2zM4 9v11h16V9m-11 4h6"/>
+   </svg>
+   <p><strong>DeLuca is no longer maintained.</strong> The public archive includes corrections that can change experimental results. See the <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#scientific-reproducibility">reproducibility notes</a> or consult the <a href="https://github.com/MinRegret/deluca/tree/74ba003fb24cae78f86016f6e1de3aeeff25d89d">original research code</a>.</p>
+  </div>
+ </div>
+ <div class="wrap">
+  <section id="example-notebooks" aria-labelledby="examples-title">
+   <div class="heading">
+    <h2 id="examples-title">Example notebooks</h2>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/CONTRIBUTING.md#run-the-checks">Set up Python 3.12 <span aria-hidden="true">↗</span></a>
+   </div>
+   <div class="examples" id="example-without-derivatives">
+    <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/envs/classic/PlanarQuadrotor_ilqr.ipynb">
+     <svg viewBox="0 0 72 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <g transform="rotate(-12 36 23)"><path d="M12 23h14m20 0h14M12 23V13m48 10V13M2 13h20m28 0h20M26 19h20l-4 10H30ZM30 29l-6 9h-4m22-9 6 9h4"/><circle cx="36" cy="24" r="2" fill="#c86218" stroke="none"/></g>
+     </svg>
+     <h3>Planar quadrotor <span class="arrow" aria-hidden="true">↗</span></h3>
+     <p>Recreate the flight above with iterative LQR and compare it with a zero-thrust simulation.</p>
+    </a>
+    <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/pendulum_ilqr.ipynb">
+     <svg viewBox="0 0 58 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M17 5h22m-11 0 16 24"/><path d="M10 31Q27 42 43 32" stroke-dasharray="2 5"/><circle cx="46" cy="33" r="5" fill="#c86218" stroke="none"/><circle cx="28" cy="5" r="3" fill="#fbfaf6"/>
+     </svg>
+     <h3>Pendulum <span class="arrow" aria-hidden="true">↗</span></h3>
+     <p>Optimize the torque sequence and check that replaying it with a JAX scan gives the same costs.</p>
+    </a>
+    <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/LDS_DRC.ipynb">
+     <svg viewBox="0 0 66 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 24C13-14 23 62 33 24S53 62 63 24"/><path d="M3 24C15-1 24 31 33 24S54 27 63 24" stroke="#c86218"/>
+     </svg>
+     <h3>Disturbance response <span class="arrow" aria-hidden="true">↗</span></h3>
+     <p>Compare three controllers on the same linear system under a sinusoidal disturbance.</p>
+    </a>
+   </div>
+   <div class="links">
+    <a href="https://github.com/MinRegret/deluca/tree/dev/examples">All 19 notebooks <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md">What the tests check <span aria-hidden="true">↗</span></a>
+   </div>
+  </section>
+  <section id="research" class="reading" aria-labelledby="research-title">
+   <h2 id="research-title">Related research</h2>
+   <ul>
+    <li>
+     <h3><a href="https://proceedings.mlr.press/v139/agarwal21b.html">A Regret Minimization Approach to Iterative Learning Control <span aria-hidden="true">↗</span></a></h3>
+     <p>Agarwal et al. · ICML 2021. Experiments with repeated control tasks on a simulated arm and quadrotor.</p>
+     <a class="code-link" href="https://github.com/MinRegret/deluca-igpc" aria-label="Iterative learning control code on GitHub">Code <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+     <h3><a href="https://arxiv.org/abs/2102.06779">Machine Learning for Mechanical Ventilation Control <span aria-hidden="true">↗</span></a></h3>
+     <p>Suo et al. · 2021. The experiments used an artificial lung. The archived models are for research only.</p>
+     <a class="code-link" href="https://github.com/MinRegret/deluca-lung" aria-label="Mechanical ventilation control code on GitHub">Code <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+     <h3><a href="https://www.ehazan.com/control/">Introduction to Online Control <span aria-hidden="true">↗</span></a></h3>
+     <p>Elad Hazan and Karan Singh’s textbook on the theory behind online control.</p>
+     <a class="code-link" href="https://www.ehazan.com/control/tutorials/#experiments">Tutorials <span aria-hidden="true">↗</span></a>
+    </li>
+    <li>
+     <h3><a href="https://www.ehazan.com/LeanRegret/">LeanRegret <span aria-hidden="true">↗</span></a></h3>
+     <p>Explore machine-checked proofs of results from the control book in Lean 4.</p>
+     <a class="code-link" href="https://github.com/eladhazan/LeanRegret" aria-label="LeanRegret code on GitHub">Code <span aria-hidden="true">↗</span></a>
+    </li>
+   </ul>
+  </section>
+  <section id="citation" class="paper" aria-labelledby="citation-title">
+   <h2 id="citation-title">Cite DeLuca</h2>
+   <div>
+    <h3><a href="https://arxiv.org/abs/2102.09968">Deluca — A Differentiable Control Library: Environments, Methods, and Benchmarking <span aria-hidden="true">↗</span></a></h3>
+    <p>Paula Gradu, John Hallman, Daniel Suo, Alex Yu, Naman Agarwal, Udaya Ghai, Karan Singh, Cyril Zhang, Anirudha Majumdar, and Elad Hazan.</p>
+    <p>NeurIPS 2020 workshop · arXiv:2102.09968 (2021)</p>
+    <details>
+     <summary>BibTeX</summary>
+     <pre><code>@article{gradu2021deluca,
+  title = {Deluca -- A Differentiable Control Library: Environments, Methods, and Benchmarking},
+  author = {Gradu, Paula and Hallman, John and Suo, Daniel and Yu, Alex and Agarwal, Naman and Ghai, Udaya and Singh, Karan and Zhang, Cyril and Majumdar, Anirudha and Hazan, Elad},
+  journal = {arXiv preprint arXiv:2102.09968},
+  year = {2021},
+  url = {https://arxiv.org/abs/2102.09968}
+}</code></pre>
+    </details>
+   </div>
+  </section>
+ </div>
+</main>
+<footer>
+ <div class="wrap">
+  <span>DeLuca · Research archive</span>
+  <div class="links">
+   <a href="https://github.com/MinRegret/deluca">MinRegret archive</a>
+   <a href="https://github.com/google/deluca">Google archive</a>
+   <a href="https://github.com/MinRegret/deluca/blob/dev/LICENSE">Apache 2.0</a>
+  </div>
+ </div>
+</footer>
+</body>
+</html>
