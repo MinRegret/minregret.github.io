@@ -32,8 +32,11 @@ Such systems are generally called dynamical systems, and the simplest type of dy
 {% include center-image.html %}
 
 For linear dynamical systems, the output is generated according to the following equations:
+
 $$h_{t+1}  = A h_t + B x_t + \eta_t $$
+
 $$y_{t+1}   = C h_t + D x_t + \zeta_t $$
+
 Here $h_t$ is a hidden state, which can have very large or even infinite dimensionality, $A,B,C,D$ are linear transformations and $\eta_t,\zeta_t$ are noise vectors.
 
 

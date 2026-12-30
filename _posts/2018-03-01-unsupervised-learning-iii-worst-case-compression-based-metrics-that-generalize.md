@@ -31,13 +31,30 @@ The MOG model has long served as a tool for scientific discovery, see e.g. this�
 Here is where things get interesting: using reconstruction error and compression as a metric, we can learn MOG by a seemingly different unsupervised learning method -- Principle Component Analysis (PCA)! The latter admits very efficient linear-algebra-based algorithms.
 
 More formally: let $$X \in R^{m \times d}$$ be a data matrix sampled i.i.d from some arbitrary distribution $$x \sim D$$. Assume w.l.o.g. that all norms are at most one. Given a set of k centers of Gaussians, $$\mu_1,...,\mu_k$$, minimize reconstruction error given by
-$$E_{x \sim D} [ \min_i \| \mu_i - x \|^2]$$.
+
+$$E_{x \sim D} [ \min_i \| \mu_i - x \|^2].$$
 
 A more general formulation, allowing several means to contribute to the reconstruction error, is
-$$E_{x \sim D} [ \min_{ \| \alpha_x\|_2 \leq 1  }  \| \sum_{j} \alpha_j  \mu_j - x \|^2  ]$$.
+
+$$E_{x \sim D} [ \min_{ \| \alpha_x\|_2 \leq 1  }  \| \sum_{j} \alpha_j  \mu_j - x \|^2  ].$$
+
 Let $$M \in R^{d \times k}$$ be the matrix of all $$\mu$$ vectors. Then we can write the optimization problem as
+
 $$ \min_{M} E_{x \sim D} [ \min_{ \| \alpha_x\|_2 \leq 1  }  \|   x  - M \alpha_x \|^2  ]  $$
-This corresponds to an encoding by vector $$\alpha$$ rather than by a single coordinate. We can write the closed form solution to $$\alpha_x$$ as: $$ \arg \min_{\alpha_x }    \|   x  - M \alpha_x \|^2   = M^{-1} x $$ and the objective becomes $$ \min_{\alpha_x }    \|   x  - M \alpha_x \|^2   = \| x - M M^{-1} x\|_\star^2 $$ for $$\| \|_\star$$ being the spectral norm. Thus, we're left with the optimization problem of $$ \min_{M} E_{x \sim D} [  \|   x  - M M^{\dagger} x \|_\star^2  ]  $$ which amounts to PCA.
+
+This corresponds to an encoding by vector $$\alpha$$ rather than by a single coordinate. We can write the closed form solution to $$\alpha_x$$ as:
+
+$$ \arg \min_{\alpha_x }    \|   x  - M \alpha_x \|^2   = M^{-1} x $$
+
+and the objective becomes
+
+$$ \min_{\alpha_x }    \|   x  - M \alpha_x \|^2   = \| x - M M^{-1} x\|_\star^2 $$
+
+for $$\| \|_\star$$ being the spectral norm. Thus, we're left with the optimization problem of
+
+$$ \min_{M} E_{x \sim D} [  \|   x  - M M^{\dagger} x \|_\star^2  ]  $$
+
+which amounts to PCA.
 
 We have just semi-formally seen how MOG can be learned by PCA!
 

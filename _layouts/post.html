@@ -16,7 +16,9 @@ layout: default
 
 <p class="view">by {{ byline | join: ", " }}</p>
 
-{{content}}
+<div class="post-body">
+  {{ content }}
+</div>
 
 {% if page.tags.size > 0 %}
   <small>tags: <em>{{ page.tags | join: "</em> - <em>" }}</em></small>

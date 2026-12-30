@@ -28,9 +28,13 @@ In a recent [paper](http://arxiv.org/abs/1507.02528), we have discovered a clos
 
 We continue with a more detailed description of path-following interior point methods, simulated annealing, and finally a discussion of the consequences.
 
-### An overview of the Statistical Mechanics approach to optimization 
+## An overview of the Statistical Mechanics approach to optimization 
 
-The Simulated Annealing approach to optimization is to reduce a given formulation to a sampling problem.  Consider the following distribution over the set $$K \subseteq R^n$$ for a given function $$f: R^n \mapsto R$$. $$ P_{f,t}(x) := \frac{\exp(- f(x)/t )}   { \int_K \exp(-f(x')/t ) \, dx' }$$. This is often referred to as the Boltzmann distribution.  Clearly -- as $$t$$ approaches zero, this distribution approaches a point-mass concentrated on the global minimizer of $$f$$.
+The Simulated Annealing approach to optimization is to reduce a given formulation to a sampling problem.  Consider the following distribution over the set $$K \subseteq R^n$$ for a given function $$f: R^n \mapsto R$$.
+
+$$ P_{f,t}(x) := \frac{\exp(- f(x)/t )}   { \int_K \exp(-f(x')/t ) \, dx' }.$$
+
+This is often referred to as the Boltzmann distribution.  Clearly -- as $$t$$ approaches zero, this distribution approaches a point-mass concentrated on the global minimizer of $$f$$.
 
 The question is now -- how do we sample from the Boltzmann distribution? Here comes the fantastic observation of the Los Alamos scientists:  formulate a random walk such that its stationary distribution is exactly the one we wish to sample from. Then simulate the random walk till it mixes -- and voila -- you have a sample!
 
@@ -44,7 +48,7 @@ The simulated annealing method slowly changes the temperature. For $$t = \infty$
 
 We henceforth define the Heat Path as the deterministic curve which maps a temperature to the mean of the Boltzmann distribution for that particular temperature. $$ \mu_t = E_{x \sim P_{f,t}} [ x] $$ Incredibly, to the best of our knowledge, this fascinating curve was not studied before as a deterministic object in the random walks literature.
 
-### An overview of the Mathematics approach to optimization 
+## An overview of the Mathematics approach to optimization 
 
 It is of course infeasible to do justice to the large body of work addressing these ideas within the mathematics/ML literature. Let us instead give a brief intro to Interior Point Methods (IPM) -- the state of the art in polynomial time methods for convex optimization.
 
@@ -62,7 +66,7 @@ Iteratively, a "temperature" parameter multiplied by the barrier function is add
 
 The curve mapping the temperature parameter to the solution of the unconstrained problem is called the central path. and the overall methodology called "central path following methods".
 
-### The connection
+## The connection
 
 In our recent paper, we show that for convex optimization, the heat path and central path for IPM for a particular barrier function (called the *entropic barrier*, following the terminology of the recent excellent work of [Bubeck and Eldan](http://arxiv.org/abs/1412.1587)) are identical! Thus, in some precise sense, the two cultures of optimization have been studied the same object in disguise and using different techniques.
 

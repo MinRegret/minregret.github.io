@@ -90,11 +90,13 @@ There are two barriers though. First, the number of parameters grows with time $
 
 With all the core components in place, we provide a brief specification of our algorithm. Let's fix some memory length H, and a time step t. Define a proxy cost as
 
-$$c_t(M_1, \ldots M_H) = \textrm{Cost Paid at Time }t\textrm{, had we execute the policy }\{M_1, \ldots M_H\}$$ for $$t-H$$ steps, with the system reset to $$0$$.
+$$c_t(M_1, \ldots M_H) = \textrm{Cost Paid at Time }t\textrm{, had we execute the policy }\{M_1, \ldots M_H\}$$
+
+for $$t-H$$ steps, with the system reset to $$0$$.
 
 The algorithm now as suggested by [Anava, Hazan and Manor](https://arxiv.org/abs/1302.6937), is to take a gradient step on the above proxy.
 
-{% assign image = "2019-10-31-null.png-3" %}
+{% assign image = "2019-10-31-null-3.png" %}
 {% include center-image.html %}
 
 The above algorithm achieves $$O(\sqrt{T})$$ regret against worst-case noise. For the full proof and the precise derivation of the algorithm, check out the paper.
@@ -134,7 +136,7 @@ Here the full power of regret minimization is exhibited as the consecutive sampl
 {% include center-image.html %}
 
 What's next?
-============
+------------
 
 We have surveyed a new family of controls that are fundamentally different than classical optimal control: they are adaptive and attain regret guarantees vs. adversarial noise. Their preliminary experimental tests seem quite promising.
 
@@ -145,4 +147,4 @@ In the coming posts we will:
 3.  Tackle more general settings.
 
 Stay tuned! Preferably using the GPC... 🙂
-========================================
+----------------------------------------

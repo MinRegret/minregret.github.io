@@ -18,17 +18,19 @@ All of these variants have different proofs whose connections are perhaps not im
 This year I've tried something different in COS511 @ Princeton, which turns out also to have research significance. We've covered basic GD for well-conditioned functions, i.e. smooth and strongly-convex functions, and then extended these result by reduction to all other cases!
 A (simplified) outline of this teaching strategy is given in chapter 2 of this [book](http://ocobook.cs.princeton.edu/).
 
-### Classical Strong-Convexity and Smoothness Reductions
+## Classical Strong-Convexity and Smoothness Reductions
 
 Given any optimization algorithm A for the well-conditioned case (i.e., strongly convex and smooth case), we can derive an algorithm for smooth but not strongly functions as follows.
 
 Given a non-strongly convex but smooth objective $$f$$, define a objective by
+
 $$ \text{strong-convexity reduction:} \qquad f_1(x) = f(x) +  \epsilon \|x\|^2 $$
+
 It is straightforward to see that $$f_1$$ differs from $$f$$ by at most $$\epsilon$$ times a distance factor, and in addition it is $$\epsilon$$-strongly convex. Thus, one can apply $$A$$ to minimize $$f_1$$ and get a solution which is not too far from the optimal solution for $$f$$ itself.  This simplistic reduction yields an almost optimal rate, up to logarithmic factors.
 
 Similar simplistic assumptions can be derived for (finite-sum forms of) non-smooth by strongly-convex functions (via randomized smoothing or Fenchel duality), and for functions that are neither smooth nor strongly-convex by just applying both reductions simultaneously. Notice that such classes of functions include famous machine learning problems such as SVM, Logistic Regression, SVM, L1-SVM, Lasso, and many others.
 
-### Necessity of Reductions
+## Necessity of Reductions
 
 This is not only a pedagogical question. In fact, very few algorithms apply to the entire spectrum of strong-convexity / smoothness regimes, and thus reductions are very often* intrinsically* necessary. To name a few examples,
 
@@ -36,7 +38,7 @@ This is not only a pedagogical question. In fact, very few algorithms apply to t
 - Dual methods such as SDCA or APCG require the objective to be strongly convex, and do not directly apply to non-strongly convex problems. This is because for non-strongly convex objectives such as Lasso, their duals are not even be well-defined.
 - Primal-dual methods such as SPDC require the objective to be both smooth and SC.
 
-### Optimality and Practicality of Reductions
+## Optimality and Practicality of Reductions
 
 The folklore strong-convexity and smoothing reductions are suboptimal. Focusing on the strong-convexity reduction for instance:
 
@@ -49,7 +51,7 @@ These theoretical concerns also translate into running time losses and parameter
 
 One can find academic papers derive various optimization improvements many times for only one of the settings, leaving the other settings desirable. An *optimal and unbiased* black-box reduction is thus a tool to extend optimization algorithms from one domain to the rest.
 
-### Optimal, Unbiased, and Practical Reductions
+## Optimal, Unbiased, and Practical Reductions
 
 In this [paper](http://arxiv.org/abs/1603.05642), we give optimal and unbiased reductions. For instance, the new reduction, when applied to SVRG, implies the same running time as SVRG++ up to constants, and is unbiased so converges to the global minimum. Perhaps more surprisingly, these new results imply* new* theoretical results that were not previously known by direct methods. To name two of such results:
 

@@ -9,8 +9,10 @@ The picture to the right depicts Rudolf Kalman, a pioneer of modern control, rec
 {% assign image = "2018-05-29-kalman.jpeg" %}
 {% include center-image.html %}
 
-The setting which Kalman considered, and has been a cornerstone of modern control, is that of stateful time-series. More precisely, consider a sequence of inputs and outputs, or measurements, coming from some real-world machine\
-$$x_1,x_2,ldots,x_T,\ldots   \ \ \Rightarrow  \ \ \ y_1,y_2, y_3 , \ldots, y_T , \ldots $$
+The setting which Kalman considered, and has been a cornerstone of modern control, is that of stateful time-series. More precisely, consider a sequence of inputs and outputs, or measurements, coming from some real-world machine
+
+$$x_1,x_2,\ldots,x_T,\ldots   \ \ \Rightarrow  \ \ \ y_1,y_2, y_3 , \ldots, y_T , \ldots $$
+
 Examples include:
 
 -   $$y_t$$ are measurements of ocean temperature, in a study of global warming. $$x_t$$ are various environmental knowns, such as time of the year, water acidity, etc.

@@ -5,10 +5,12 @@ title: Blackwell approachability meets Online Conve Optimization
 David Blackwell was still roaming the corridors of UC Berkeley's stat department during my postdoc years, circa 2009. Jake Abernethy, Sasha Rakhlin, Peter Bartlett and myself were discussing his results, and his seminal contributions to prediction theory were already well known.
 
 ![](/assets/img/2020-10-06-blackwell.jpeg)
-David Blackwell
+*David Blackwell*
+{: .portrait}
 
 ![](/assets/img/2020-10-06-hannan.png)
-James Hannan
+*James Hannan*
+{: .portrait}
 
 At that time, still the early days of online convex optimization, we were contemplating everything from adaptive gradient methods to bandit convex optimization. Blackwell's famed approachability theorem was looming in the background, considered to be one of the strongest theorems in the ML-theorists toolkit.
 
