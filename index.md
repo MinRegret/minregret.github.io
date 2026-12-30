@@ -27,16 +27,6 @@ See our [research](/research/), meet the [team](/people/), or read our [blog](/b
 - **[Online learning and optimization](/research/#online-learning-and-optimization):** regret minimization, adaptive optimization, and decision-making with bandit feedback.
 - **[Control and sequence modeling](/research/#control-and-sequence-modeling):** online nonstochastic control, spectral methods, and efficient prediction over long sequences.
 
-## Books and formal verification
-
-Our three textbooks are freely available with exercise solutions and machine-checked proofs in Lean 4.
-
-- [Introduction to Online Convex Optimization](https://www.ehazan.com/oco/)
-- [Optimization for Machine Learning](https://www.ehazan.com/optml/)
-- [Introduction to Online Control](https://www.ehazan.com/control/) — with Karan Singh
-
-[LeanRegret](https://www.ehazan.com/LeanRegret/) is our open-source library of proofs from all three books. You can search by topic, theorem name or number.
-
 ## From the blog
 
 {% for post in site.posts limit:3 %}
