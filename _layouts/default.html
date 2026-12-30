@@ -15,6 +15,7 @@
         <a class="site-title" href="{{ "/" | relative_url }}">{{ site.title }}</a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="{{ "/research/" | relative_url }}"{% if page.url contains '/research' %} aria-current="page"{% endif %}>Research</a>
+          <a href="{{ "/projects/" | relative_url }}"{% if page.url contains '/projects' %} aria-current="page"{% endif %}>Projects</a>
           <a href="{{ "/blog/" | relative_url }}"{% if page.url contains '/blog' or page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a>
           <a href="{{ "/people/" | relative_url }}"{% if page.url contains '/people' %} aria-current="page"{% endif %}>Team</a>
           <a href="https://alignment.dais.princeton.edu/">AIAS</a>

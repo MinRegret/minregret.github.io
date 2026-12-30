@@ -13,6 +13,12 @@ Model-generated challenges for relative evaluation without human-authored benchm
 
 [Paper](https://arxiv.org/abs/2607.07040) · [Project](https://princeton-superalignment.github.io/separank/)
 
+### LeanRegret: formal foundations of learning and control
+
+A Lean 4 library of machine-checked proofs, algorithms and exercise solutions from our textbooks on optimization, online learning and control.
+
+[Proof index](https://www.ehazan.com/LeanRegret/) · [GitHub](https://github.com/eladhazan/LeanRegret)
+
 ### Spectral Transformers and FutureFill
 
 Efficient neural sequence architectures based on spectral methods, and fast generation for convolutional sequence models.

@@ -12,7 +12,7 @@ The mainstream thought in classical control operates under the simplifying princ
 -   Modeling misspecification, which can introduce unforeseeable, non-stochastic deviations from the assumed dynamics.
 -   Completely adversarial perturbations introduced by a malicious entity.
 
-Indeed, in the world of classical supervised learning, the presence of the above factors has led to the adoption of [online learning](https://ocobook.cs.princeton.edu/) in lieu of statistical learning, which allows for robust noise models and game-theoretic / strategic learning. A natural question arises: *what is the analogue of online learning and worst-case regret in robust control?*
+Indeed, in the world of classical supervised learning, the presence of the above factors has led to the adoption of [online learning](https://www.ehazan.com/oco/) in lieu of statistical learning, which allows for robust noise models and game-theoretic / strategic learning. A natural question arises: *what is the analogue of online learning and worst-case regret in robust control?*
 
 Linear Dynamical Systems and Optimal Control
 --------------------------------------------

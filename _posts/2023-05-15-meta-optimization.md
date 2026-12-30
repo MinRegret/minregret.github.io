@@ -196,7 +196,7 @@ More formally, regularization changes the update rule of the algorithm at hand, 
 
   
 
-The machine learning specialist has an equally obvious answer: can we learn the best regularization (or algorithm) on the fly? This is exactly the motivating question that gave rise to Adaptive Regularization! The Adagrad algorithm was the first to formalize this question, and prove that with a changing regularization, it can compete with the best algorithm in hindsight over the data (see [chapter 5.6 here](http://ocobook.cs.princeton.edu/OCObook.pdf)).
+The machine learning specialist has an equally obvious answer: can we learn the best regularization (or algorithm) on the fly? This is exactly the motivating question that gave rise to Adaptive Regularization! The Adagrad algorithm was the first to formalize this question, and prove that with a changing regularization, it can compete with the best algorithm in hindsight over the data (see [chapter 5.6 here](https://arxiv.org/pdf/1909.05207v2#page=113)).
 
   
 

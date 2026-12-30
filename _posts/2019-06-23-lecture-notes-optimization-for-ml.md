@@ -19,4 +19,4 @@ The most recent version can be downloaded here:\
 
 This is still work in progress, please feel free to send me typos/corrections, as well as other topics you'd like to see (on my todos already: lower bounds, quasi-convexity, and the homotopy method).
 
-Note: zero-order/bandit optimization is an obvious topic that's not address. The reason is purely subjective -- it appears as a chapter in [this textbook](http://ocobook.cs.princeton.edu/) (that also started as lecture notes!).
+Note: zero-order/bandit optimization is an obvious topic that's not address. The reason is purely subjective -- it appears as a chapter in [this textbook](https://www.ehazan.com/oco/) (that also started as lecture notes!).

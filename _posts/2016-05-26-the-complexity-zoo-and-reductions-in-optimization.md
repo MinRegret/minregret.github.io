@@ -16,7 +16,7 @@ This is especially acute for courses that do not deal directly with optimization
 All of these variants have different proofs whose connections are perhaps not immediate. If one wishes to go into more depth, usually in convex optimization courses one covers the full spectrum of different smoothness/strong-convexity/acceleration/stochasticity regimes, each with a separate analysis (a total of 16 possible configurations!)
 
 This year I've tried something different in COS511 @ Princeton, which turns out also to have research significance. We've covered basic GD for well-conditioned functions, i.e. smooth and strongly-convex functions, and then extended these result by reduction to all other cases!
-A (simplified) outline of this teaching strategy is given in chapter 2 of this [book](http://ocobook.cs.princeton.edu/).
+A (simplified) outline of this teaching strategy is given in chapter 2 of this [book](https://www.ehazan.com/oco/).
 
 ## Classical Strong-Convexity and Smoothness Reductions
 

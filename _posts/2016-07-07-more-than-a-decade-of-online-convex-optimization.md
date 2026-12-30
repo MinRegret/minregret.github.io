@@ -29,6 +29,6 @@ The connection between optimization, online learning, and the game theoretic not
 
 -   Fast first-order methods -- the connection of online learning to optimization introduced some new ideas into optimization for machine learning. One of the first examples is the [Pegasus](http://ttic.uchicago.edu/~nati/Publications/PegasosMPB.pdf) paper. By now there is a flurry of optimization papers in each and every major ML conference, some incorporate ideas from online convex optimization such as adaptive regularization, introduced in the [AdaGrad](http://www.magicbroom.info/Papers/DuchiHaSi10.pdf) paper. 
 
-There are a multitude of other connections that should be mentioned here, such as the recent literature on adversarial MDPs and online learning, connections to game theory and equilibrium in online games, and many more. For more (partial) information, see our [tutorial webpage](http://www.cs.princeton.edu/~ehazan/tutorial/tutorial.htm) and this [book draft](http://ocobook.cs.princeton.edu/OCObook.pdf). 
+There are a multitude of other connections that should be mentioned here, such as the recent literature on adversarial MDPs and online learning, connections to game theory and equilibrium in online games, and many more. For more (partial) information, see our [tutorial webpage](http://www.cs.princeton.edu/~ehazan/tutorial/tutorial.htm) and this [book draft](https://arxiv.org/abs/1909.05207v1). 
 
 It was a wild ride! What's next in store for online learning? Some exciting new directions in future posts...

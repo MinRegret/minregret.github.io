@@ -42,9 +42,13 @@ hr { border: 0; border-top: 1px solid #e8e8e8; margin: 24px 0; }
 @media (max-width: 600px) {
   .wrapper { padding-left: 20px; padding-right: 20px; }
   .header-inner { padding-bottom: 10px; }
-  .site-nav { width: 100%; gap: 24px; }
+  .site-nav { width: 100%; justify-content: space-between; gap: 0 8px; font-size: 15px; }
   h1 { font-size: 32px; }
   h2 { font-size: 25px; }
+}
+
+@media (max-width: 359px) {
+  .site-nav { font-size: 14px; gap: 0 4px; }
 }
 
 pre {

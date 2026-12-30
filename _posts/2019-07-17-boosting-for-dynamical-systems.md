@@ -30,7 +30,7 @@ A provably optimal controller for the Gaussian noise case (where $$ w_t $$ are
 
 A [recent advancement](http://proceedings.mlr.press/v97/agarwal19c/agarwal19c.pdf) in online control considers *arbitrary* disturbances, as opposed to normally distributed noise. In this more general setting, there is no closed form for the optimal controller. Instead, it is proposed to use a weighted sum of previously observed noises, i.e., $$ u_t^{WL} = K x_t + \sum_{i=1}^H M_i w_{t-i}  $$ , where $$ M_1,...,M_H $$ are learned parameters, updated in an online fashion. This method is shown to attain vanishing average regret compared to the best fixed linear controller in hindsight, and is applicable for general convex cost functions as opposed to only quadratics.
 
-Crucially, the state-dependent term $$ Kx_t $$ is not learned. Since the learned parameters of the above controller therefore considers only a fixed number of recent disturbances, we can apply existing [online convex optimization](http://ocobook.cs.princeton.edu/) techniques developed for [learning with loss functions that have bounded memory](https://papers.nips.cc/paper/6025-online-learning-for-adversaries-with-memory-price-of-past-mistakes).
+Crucially, the state-dependent term $$ Kx_t $$ is not learned. Since the learned parameters of the above controller therefore considers only a fixed number of recent disturbances, we can apply existing [online convex optimization](https://www.ehazan.com/oco/) techniques developed for [learning with loss functions that have bounded memory](https://papers.nips.cc/paper/6025-online-learning-for-adversaries-with-memory-price-of-past-mistakes).
 
 ## Boosting for Online Control
 

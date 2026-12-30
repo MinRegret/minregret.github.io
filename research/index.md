@@ -24,7 +24,7 @@ Our work develops efficient algorithms for regret minimization, adaptive optimiz
 - **Projection-free optimization:** [online algorithms](https://arxiv.org/abs/1206.4657) and [linear convergence for smooth, strongly convex objectives over polyhedral sets](https://arxiv.org/abs/1301.4666).
 - **[Matrix prediction](https://arxiv.org/abs/1204.0136)** and [continuous multi-armed bandits](https://ieeexplore.ieee.org/document/6191328).
 
-For background, see [Introduction to Online Convex Optimization](https://sites.google.com/view/intro-oco/) and [Optimization for Machine Learning](https://arxiv.org/abs/1909.03550).
+For background, see [Introduction to Online Convex Optimization](https://www.ehazan.com/oco/) and [Optimization for Machine Learning](https://www.ehazan.com/optml/). Try the [interactive OCO tutorials](https://www.ehazan.com/oco/tutorials/) to explore how the algorithms behave.
 
 ## Control and sequence modeling
 
@@ -36,6 +36,14 @@ We develop online nonstochastic control and spectral methods for learning dynami
 - **[Spectral Transformers](https://sites.google.com/view/gbrainprinceton/projects/spectral-transformers)** and [FutureFill](https://arxiv.org/abs/2410.03766): efficient neural sequence architectures and fast generation for convolutional models.
 - **Learning and control:** [boosting for dynamical systems](https://arxiv.org/abs/1906.08720), [maximum-entropy exploration](https://arxiv.org/abs/1812.02690), [bandit feedback](https://arxiv.org/abs/2008.05523), [black-box control](https://arxiv.org/abs/2007.06650), and [adaptive control of time-varying dynamics](https://arxiv.org/abs/2007.04393).
 
-Explore our [featured projects](/projects/), including SepaRank and recent sequence-modeling work. DeLuca and Venti are listed under [earlier projects](/projects/#earlier-projects).
+Read [Introduction to Online Control](https://www.ehazan.com/control/) by Elad Hazan and Karan Singh, or try the [interactive control tutorials](https://www.ehazan.com/control/tutorials/).
+
+## Formal verification
+
+We use Lean 4 to check the mathematical arguments in our three textbooks. The [LeanRegret](https://www.ehazan.com/LeanRegret/) proof index connects results and exercise solutions in the books to their formal statements and proofs.
+
+## More resources
+
+Explore our [featured projects](/projects/), including SepaRank, LeanRegret and recent sequence-modeling work. DeLuca and Venti are listed under [earlier projects](/projects/#earlier-projects).
 
 See [Google Scholar](https://scholar.google.com/citations?user=LnhCGNMAAAAJ&hl=en&view_op=list_works&sortby=pubdate) for publications and our [blog](/blog/) for research discussions.
