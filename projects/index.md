@@ -7,17 +7,17 @@ title: Projects
 
 ## Featured projects
 
-### SepaRank: measuring intelligence beyond human scale
-
-Model-generated challenges for relative evaluation without human-authored benchmarks or a semantic judge.
-
-[Paper](https://arxiv.org/abs/2607.07040) · [Project](https://princeton-superalignment.github.io/separank/)
-
 ### Mechanism Design for AI Alignment
 
 We study how to design incentives that encourage AI agents to behave reliably and truthfully. Our solver–auditor framework uses interaction and correction to reduce hallucinations and encourage appropriate abstention.
 
 [Paper](https://arxiv.org/abs/2605.01643) · [Blog post](/2025/05/07/agentic-alignment.html)
+
+### SepaRank: measuring intelligence beyond human scale
+
+Model-generated challenges for relative evaluation without human-authored benchmarks or a semantic judge.
+
+[Paper](https://arxiv.org/abs/2607.07040) · [Project](https://princeton-superalignment.github.io/separank/)
 
 ### LeanRegret: formal foundations of learning and control
 
