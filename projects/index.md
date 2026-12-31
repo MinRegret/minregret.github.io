@@ -31,6 +31,8 @@ Efficient neural sequence architectures based on spectral methods, and fast gene
 
 [Spectral Transformers](https://sites.google.com/view/gbrainprinceton/projects/spectral-transformers) · [FutureFill paper](https://arxiv.org/abs/2410.03766)
 
+[STU](https://github.com/MinRegret/stu) · [Flash STU 2](https://github.com/MinRegret/flash-stu-2) · [Tensorized filters](https://github.com/MinRegret/tensorized-filters) · [Mechanistic benchmarks](https://github.com/MinRegret/mechanistic-bench)
+
 ### Universal Sequence Preconditioning
 
 Memory-efficient prediction using orthogonal polynomials, with a second-order extension.
