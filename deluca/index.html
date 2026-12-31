@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#103436">
-<meta name="description" content="Explore online learning for control with DeLuca, a differentiable JAX library. Run 21 notebooks on planning, learning, adaptation and robustness, with links to the papers and books.">
+<meta name="description" content="Explore online learning for control with DeLuca, a differentiable JAX library. Run 26 notebooks on spectral control, planning, adaptation and robustness, with links to the papers and books.">
 <title>DeLuca — Online Learning for Control</title>
 <style>
 :root{--ink:#103436;--teal:#036b61;--text:#3d5858;--page:#fbfaf6;--rule:#ced8d3;--gold:#f4b274;--serif:Georgia,"Times New Roman",serif}
@@ -84,7 +84,7 @@ footer .wrap{padding-block:1.5rem;gap:1rem;flex-wrap:wrap;font-size:.92rem}
 footer a{color:#d9eae4}
 footer .links{margin:0}
 footer .links a{font-weight:400;font-size:inherit}
-#research .intro{max-width:49rem;margin-top:1rem;color:var(--text);font-size:1.07rem;text-wrap:pretty}
+#research .intro,#spectral .intro{max-width:49rem;margin-top:1rem;color:var(--text);font-size:1.07rem;text-wrap:pretty}
 .study{display:grid;grid-template-columns:1fr 1.13fr;align-items:center;gap:6%;margin-top:2.7rem}
 .study+.study{border-top:1px solid var(--rule);padding-top:2.7rem}
 .study h3{font:400 clamp(1.55rem,2.35vw,2.05rem)/1.18 var(--serif);letter-spacing:-.027em}
@@ -111,6 +111,15 @@ footer .links a{font-weight:400;font-size:inherit}
 .paths svg{grid-row:1;grid-column:1/-1}
 .paths polyline{display:none}
 #run0:checked~svg .run0,#run1:checked~svg .run1,#run2:checked~svg .run2{display:block}
+#bank1:checked~svg .fit1,#bank2:checked~svg .fit2,#bank4:checked~svg .fit4{display:block}
+#spectral .plot text{font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--text)}
+#spectral .plot svg{max-width:32rem}
+#spectral .plot .key{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;font-size:.85rem;margin-top:.65rem}
+.key span{display:flex;align-items:center;gap:.42rem}
+.key span::before{content:"";width:1.25rem;border-top:3px solid var(--ink)}
+.key .fitted::before{border-top:3px dashed #b05210}
+.key .observed::before{border-color:var(--teal)}
+.key .reconstructed::before{width:.44rem;height:.44rem;border:2px solid #b05210;border-radius:50%;background:white}
 .measure{margin-top:1.15rem}
 .measure div{display:flex;justify-content:space-between;align-items:baseline;font-size:.93rem;gap:.7rem}
 .measure b{font-variant-numeric:tabular-nums;font-size:1.06rem}
@@ -176,6 +185,7 @@ footer .links a{font-weight:400;font-size:inherit}
    </a>
    <div class="menu">
     <a href="#research">Experiments</a>
+    <a href="#spectral">Spectral control</a>
     <a href="#example-notebooks">Notebooks</a>
     <a href="#reading">Reading</a>
     <a href="#citation">Cite</a>
@@ -247,7 +257,7 @@ footer .links a{font-weight:400;font-size:inherit}
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
     <path d="M2 4h20v5H2zM4 9v11h16V9m-11 4h6"/>
    </svg>
-   <p><strong>DeLuca is no longer maintained.</strong> Read the <a href="https://arxiv.org/abs/2102.09968">DeLuca paper</a> for the original design. The public archive includes corrections that can change experimental results. See the <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#scientific-reproducibility">reproducibility notes</a> or consult the <a href="https://github.com/MinRegret/deluca/tree/74ba003fb24cae78f86016f6e1de3aeeff25d89d">original research code</a>.</p>
+   <p><strong>The research archive is open for selected updates.</strong> Read the <a href="https://arxiv.org/abs/2102.09968">DeLuca paper</a> for the original design. The public archive includes corrections that can change experimental results. See the <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#scientific-reproducibility">reproducibility notes</a> or consult the <a href="https://github.com/MinRegret/deluca/tree/74ba003fb24cae78f86016f6e1de3aeeff25d89d">original research code</a>.</p>
   </div>
  </div>
  <div class="wrap">
@@ -323,6 +333,69 @@ footer .links a{font-weight:400;font-size:inherit}
      </figure>
    </article>
   </section>
+  <section id="spectral" aria-labelledby="spectral-title">
+   <h2 id="spectral-title">Spectral control</h2>
+   <p class="intro">How much of the past does a controller need? These two experiments use the same system. First the controller sees both state coordinates. Then it sees only one noisy measurement.</p>
+   <article class="study" id="osc">
+    <div>
+     <p class="eyebrow">Full state · OSC</p>
+     <h3>Can four filters capture 24 steps of memory?</h3>
+     <p>Online Spectral Control recovers past disturbances from the states and actions. It learns a matrix for each filter. In this example that takes eight coefficients, compared with 48 for GPC.</p>
+     <p class="source"><a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/d04f5068622d6e267e4d6e4d6bc1e30b-Abstract-Conference.html">A New Approach to Controlling Linear Dynamical Systems</a><br>Anand Brahmbhatt, Gon Buzaglo, Sofiia Druchyna and Elad Hazan · ICLR 2026</p>
+     <div class="links">
+      <a class="open" href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/online_spectral_control.ipynb" aria-label="Open Online Spectral Control in Colab">Open in Colab <span class="out" aria-hidden="true"></span></a>
+      <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/online_spectral_control.ipynb">OSC notebook <span class="out" aria-hidden="true"></span></a>
+     </div>
+    </div>
+    <figure class="plot">
+     <fieldset>
+      <legend class="plot-title">Choose how many filters to use</legend>
+      <div class="key"><span>Target response</span><span class="fitted">Approximation</span></div>
+      <div class="paths">
+       <input type="radio" name="filters" id="bank1"><label for="bank1"><strong>1 filter</strong><span>57.45% error</span></label>
+       <input type="radio" name="filters" id="bank2"><label for="bank2"><strong>2 filters</strong><span>23.67% error</span></label>
+       <input type="radio" name="filters" id="bank4" checked><label for="bank4"><strong>4 filters</strong><span>2.80% error</span></label>
+       <svg viewBox="0 0 490 211" role="img" aria-label="A decaying response over 24 lags, compared with a fit using the selected number of filters. The buttons report relative error.">
+        <path d="M40 173.0h425" stroke="#bbcdc3"/><text x="31" y="178.0" text-anchor="end">0</text><path d="M40 123.0h425" stroke="#bbcdc3"/><text x="31" y="128.0" text-anchor="end">0.5</text><path d="M40 73.0h425" stroke="#bbcdc3"/><text x="31" y="78.0" text-anchor="end">1</text><path d="M40 23.0h425" stroke="#bbcdc3"/><text x="31" y="28.0" text-anchor="end">1.5</text><text x="40.0" y="198" text-anchor="middle">0</text><text x="132.4" y="198" text-anchor="middle">5</text><text x="224.8" y="198" text-anchor="middle">10</text><text x="317.2" y="198" text-anchor="middle">15</text><text x="409.6" y="198" text-anchor="middle">20</text><text x="465.0" y="198" text-anchor="middle">23</text>
+        <path fill="none" stroke="#103436" stroke-width="3" stroke-linejoin="round" d="M40.0,73.0 58.5,83.0 77.0,92.0 95.4,100.1 113.9,107.4 132.4,114.0 150.9,119.9 169.3,125.2 187.8,130.0 206.3,134.3 224.8,138.1 243.3,141.6 261.7,144.8 280.2,147.6 298.7,150.1 317.2,152.4 335.7,154.5 354.1,156.3 372.6,158.0 391.1,159.5 409.6,160.8 428.0,162.1 446.5,163.2 465.0,164.1"/>
+        <polyline class="fit1" points="40.0,20.2 58.5,95.1 77.0,122.9 95.4,137.7 113.9,146.7 132.4,152.8 150.9,157.1 169.3,160.3 187.8,162.7 206.3,164.6 224.8,166.1 243.3,167.2 261.7,168.2 280.2,168.9 298.7,169.6 317.2,170.1 335.7,170.5 354.1,170.9 372.6,171.2 391.1,171.5 409.6,171.7 428.0,171.9 446.5,172.0 465.0,172.1" fill="none" stroke="#b05210" stroke-width="3.5" stroke-dasharray="8 5" stroke-linejoin="round"/>
+        <polyline class="fit2" points="40.0,82.9 58.5,60.5 77.0,77.2 95.4,94.6 113.9,108.9 132.4,120.4 150.9,129.5 169.3,136.9 187.8,142.8 206.3,147.7 224.8,151.6 243.3,154.9 261.7,157.6 280.2,159.9 298.7,161.8 317.2,163.4 335.7,164.7 354.1,165.9 372.6,166.9 391.1,167.7 409.6,168.4 428.0,169.0 446.5,169.6 465.0,170.0" fill="none" stroke="#b05210" stroke-width="3.5" stroke-dasharray="8 5" stroke-linejoin="round"/>
+        <polyline class="fit4" points="40.0,73.2 58.5,81.3 77.0,94.2 95.4,101.7 113.9,107.5 132.4,113.0 150.9,118.3 169.3,123.6 187.8,128.5 206.3,133.2 224.8,137.5 243.3,141.4 261.7,144.9 280.2,148.1 298.7,151.0 317.2,153.5 335.7,155.7 354.1,157.7 372.6,159.5 391.1,161.1 409.6,162.5 428.0,163.7 446.5,164.8 465.0,165.8" fill="none" stroke="#b05210" stroke-width="3.5" stroke-dasharray="8 5" stroke-linejoin="round"/>
+       </svg>
+      </div>
+     </fieldset>
+     <figcaption>Each step into the past reduces the target weight by 10%. The horizontal axis counts lags. The error measures how well the filters fit these weights.</figcaption>
+    </figure>
+   </article>
+   <article class="study" id="dsc">
+    <div>
+     <p class="eyebrow">Partial observations · DSC</p>
+     <h3>What would the sensor have read without control?</h3>
+     <p>Double Spectral Control subtracts the effect of earlier actions from each reading. It filters this reconstructed signal, then filters the resulting sequence again. Try raising the sensor noise in the notebook.</p>
+     <p class="source"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/c089f19038fba90268b46b316a14cf00-Abstract-Conference.html">Efficient Spectral Control of Partially Observed Linear Dynamical Systems</a><br>Anand Brahmbhatt, Gon Buzaglo, Sofiia Druchyna and Elad Hazan · NeurIPS 2025</p>
+     <div class="links">
+      <a class="open" href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/double_spectral_control.ipynb" aria-label="Open Double Spectral Control in Colab">Open in Colab <span class="out" aria-hidden="true"></span></a>
+      <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/double_spectral_control.ipynb">DSC notebook <span class="out" aria-hidden="true"></span></a>
+     </div>
+    </div>
+    <figure class="plot">
+     <div class="plot-title">Sensor readings over 100 rounds</div>
+     <div class="key"><span class="observed">With DSC</span><span>Uncontrolled</span><span class="reconstructed">Reconstructed</span></div>
+     <svg viewBox="0 0 490 211" role="img" aria-label="Rounds 200 through 299. The reconstructed points lie on the uncontrolled trajectory, even when the observed signal differs.">
+      <path d="M40 156.2h425" stroke="#bbcdc3"/><text x="31" y="161.2" text-anchor="end">-12</text><path d="M40 122.5h425" stroke="#bbcdc3"/><text x="31" y="127.5" text-anchor="end">-8</text><path d="M40 88.8h425" stroke="#bbcdc3"/><text x="31" y="93.8" text-anchor="end">-4</text><path d="M40 55.1h425" stroke="#bbcdc3"/><text x="31" y="60.1" text-anchor="end">0</text><path d="M40 21.4h425" stroke="#bbcdc3"/><text x="31" y="26.4" text-anchor="end">4</text><text x="40.0" y="198" text-anchor="middle">200</text><text x="125.9" y="198" text-anchor="middle">220</text><text x="211.7" y="198" text-anchor="middle">240</text><text x="297.6" y="198" text-anchor="middle">260</text><text x="383.4" y="198" text-anchor="middle">280</text><text x="465.0" y="198" text-anchor="middle">299</text>
+      <path fill="none" stroke="#036b61" stroke-width="3" stroke-linejoin="round" d="M40.0,62.8 44.3,67.1 48.6,70.6 52.9,71.2 57.2,76.9 61.5,76.5 65.8,72.0 70.1,63.8 74.3,58.4 78.6,46.1 82.9,32.7 87.2,22.9 91.5,22.3 95.8,26.2 100.1,29.8 104.4,36.0 108.7,41.4 113.0,49.3 117.3,60.1 121.6,68.4 125.9,79.7 130.2,90.8 134.4,92.5 138.7,88.2 143.0,83.9 147.3,82.9 151.6,83.1 155.9,81.2 160.2,80.4 164.5,75.6 168.8,71.6 173.1,68.2 177.4,72.6 181.7,73.1 186.0,77.1 190.3,85.3 194.5,94.5 198.8,98.3 203.1,98.0 207.4,103.9 211.7,100.2 216.0,96.4 220.3,91.8 224.6,81.2 228.9,80.3 233.2,84.7 237.5,83.9 241.8,87.6 246.1,85.7 250.4,81.2 254.6,75.2 258.9,73.3 263.2,75.7 267.5,74.4 271.8,76.2 276.1,80.4 280.4,81.7 284.7,87.4 289.0,90.2 293.3,82.8 297.6,78.9 301.9,76.8 306.2,74.1 310.5,68.4 314.7,61.7 319.0,59.3 323.3,58.7 327.6,56.6 331.9,60.7 336.2,67.2 340.5,72.1 344.8,75.5 349.1,77.0 353.4,77.8 357.7,78.7 362.0,77.9 366.3,74.5 370.6,71.9 374.8,66.0 379.1,60.2 383.4,54.1 387.7,51.0 392.0,46.2 396.3,41.5 400.6,36.0 404.9,27.9 409.2,28.4 413.5,29.0 417.8,30.5 422.1,36.4 426.4,37.5 430.7,38.1 434.9,33.3 439.2,31.0 443.5,32.4 447.8,33.4 452.1,31.5 456.4,30.0 460.7,28.4 465.0,26.9"/>
+      <path fill="none" stroke="#103436" stroke-width="3" stroke-linejoin="round" d="M40.0,64.6 44.3,69.2 48.6,73.2 52.9,74.5 57.2,81.1 61.5,81.8 65.8,78.6 70.1,71.7 74.3,67.3 78.6,55.6 82.9,42.2 87.2,31.7 91.5,29.4 95.8,31.1 100.1,32.0 104.4,35.7 108.7,38.6 113.0,44.5 117.3,53.7 121.6,61.2 125.9,72.5 130.2,84.4 134.4,87.8 138.7,85.8 143.0,84.3 147.3,86.0 151.6,88.8 155.9,89.4 160.2,90.9 164.5,88.0 168.8,85.7 173.1,83.6 177.4,88.7 181.7,89.9 186.0,94.4 190.3,103.0 194.5,112.8 198.8,117.7 203.1,118.8 207.4,126.5 211.7,125.0 216.0,123.4 220.3,121.2 224.6,112.8 228.9,113.8 233.2,119.7 237.5,120.2 241.8,125.2 246.1,124.8 250.4,121.7 254.6,117.2 258.9,116.5 263.2,120.0 267.5,119.7 271.8,122.5 276.1,127.8 280.4,130.3 284.7,137.4 289.0,142.0 293.3,137.0 297.6,135.6 301.9,136.1 306.2,135.9 310.5,132.7 314.7,128.1 319.0,127.4 323.3,128.2 327.6,127.0 331.9,131.6 336.2,138.5 340.5,143.9 344.8,148.0 349.1,150.8 353.4,153.2 357.7,156.2 362.0,157.8 366.3,157.0 370.6,157.3 374.8,154.2 379.1,151.0 383.4,147.1 387.7,145.7 392.0,141.9 396.3,137.5 400.6,131.7 404.9,122.5 409.2,121.1 413.5,118.9 417.8,117.1 422.1,119.2 426.4,116.6 430.7,113.5 434.9,105.2 439.2,99.3 443.5,97.0 447.8,94.1 452.1,88.3 456.4,82.8 460.7,77.2 465.0,71.6"/>
+      <circle cx="40.0" cy="64.6" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="61.5" cy="81.8" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="82.9" cy="42.2" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="104.4" cy="35.7" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="125.9" cy="72.5" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="147.3" cy="86.0" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="168.8" cy="85.7" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="190.3" cy="103.0" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="211.7" cy="125.0" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="233.2" cy="119.7" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="254.6" cy="117.2" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="276.1" cy="127.8" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="297.6" cy="135.6" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="319.0" cy="127.4" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="340.5" cy="143.9" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="362.0" cy="157.8" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="383.4" cy="147.1" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="404.9" cy="122.5" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="426.4" cy="116.6" r="4" stroke="#b05210" stroke-width="2" fill="white"/><circle cx="447.8" cy="94.1" r="4" stroke="#b05210" stroke-width="2" fill="white"/>
+     </svg>
+     <figcaption>Every fifth reconstructed reading is marked. Each agrees with a separate simulation using the same disturbances and sensor noise with zero input.</figcaption>
+    </figure>
+   </article>
+   <div class="links">
+    <a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/spectral_methods.ipynb">Compare spectral methods on 16 systems in Colab <span class="out" aria-hidden="true"></span></a>
+    <a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/165a59f7cf3b5c4396ba65953d679f17-Abstract.html">Spectral filtering paper · NeurIPS 2017 <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#spectral-prediction-and-control">Results and assumptions <span class="out" aria-hidden="true"></span></a>
+   </div>
+  </section>
   <section id="example-notebooks" aria-labelledby="examples-title">
    <div class="heading">
     <h2 id="examples-title">More notebooks</h2>
@@ -352,9 +425,11 @@ footer .links a{font-weight:400;font-size:inherit}
     </a>
    </div>
    <div class="links">
+    <a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/tutorials/online-control.ipynb">Online control in Colab <span class="out" aria-hidden="true"></span></a>
+    <a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/tutorials/controller-verification.ipynb">Controller verification in Colab <span class="out" aria-hidden="true"></span></a>
     <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/pendulum_ilqr.ipynb">Pendulum planning <span class="out" aria-hidden="true"></span></a>
     <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/LDS_GPC.ipynb">GPC on a switching system <span class="out" aria-hidden="true"></span></a>
-    <a href="https://github.com/MinRegret/deluca/tree/dev/examples">All 21 notebooks <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/tree/dev/examples">All 26 notebooks <span class="out" aria-hidden="true"></span></a>
     <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md">What the tests check <span class="out" aria-hidden="true"></span></a>
    </div>
   </section>
