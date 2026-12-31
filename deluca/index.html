@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#103436">
-<meta name="description" content="Explore online learning for control with DeLuca, a differentiable JAX library. Run 26 notebooks on spectral control, planning, adaptation and robustness, with links to the papers and books.">
-<title>DeLuca — Online Learning for Control</title>
+<meta name="description" content="Explore online prediction and control with DeLuca, a NumPy library. Run 28 notebooks on regression, Kalman filtering, spectral methods, planning and adaptation.">
+<title>DeLuca — Online prediction and control</title>
 <style>
 :root{--ink:#103436;--teal:#036b61;--text:#3d5858;--page:#fbfaf6;--rule:#ced8d3;--gold:#f4b274;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box}
@@ -84,7 +84,7 @@ footer .wrap{padding-block:1.5rem;gap:1rem;flex-wrap:wrap;font-size:.92rem}
 footer a{color:#d9eae4}
 footer .links{margin:0}
 footer .links a{font-weight:400;font-size:inherit}
-#research .intro,#spectral .intro{max-width:49rem;margin-top:1rem;color:var(--text);font-size:1.07rem;text-wrap:pretty}
+.intro{max-width:49rem;margin-top:1rem;color:var(--text);font-size:1.07rem;text-wrap:pretty}
 .study{display:grid;grid-template-columns:1fr 1.13fr;align-items:center;gap:6%;margin-top:2.7rem}
 .study+.study{border-top:1px solid var(--rule);padding-top:2.7rem}
 .study h3{font:400 clamp(1.55rem,2.35vw,2.05rem)/1.18 var(--serif);letter-spacing:-.027em}
@@ -110,11 +110,15 @@ footer .links a{font-weight:400;font-size:inherit}
 .paths input:focus-visible+label{outline:3px solid #bd5514;outline-offset:3px}
 .paths svg{grid-row:1;grid-column:1/-1}
 .paths polyline{display:none}
+.signals .series{display:none}
+#constant:checked~svg .constant,#alternating:checked~svg .alternating,#rotation:checked~svg .rotation{display:block}
+#prediction .formula{font:1.25rem/1.4 var(--serif);color:var(--ink)}
+#prediction .formula sub{font-size:.7em}
 #run0:checked~svg .run0,#run1:checked~svg .run1,#run2:checked~svg .run2{display:block}
 #bank1:checked~svg .fit1,#bank2:checked~svg .fit2,#bank4:checked~svg .fit4{display:block}
-#spectral .plot text{font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--text)}
-#spectral .plot svg{max-width:32rem}
-#spectral .plot .key{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;font-size:.85rem;margin-top:.65rem}
+#prediction .plot text,#spectral .plot text{font:17px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--text)}
+#prediction .plot svg,#spectral .plot svg{max-width:32rem}
+#prediction .plot .key,#spectral .plot .key{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap;font-size:.85rem;margin-top:.65rem}
 .key span{display:flex;align-items:center;gap:.42rem}
 .key span::before{content:"";width:1.25rem;border-top:3px solid var(--ink)}
 .key .fitted::before{border-top:3px dashed #b05210}
@@ -137,15 +141,17 @@ footer .links a{font-weight:400;font-size:inherit}
  .example p{grid-column:2;margin-top:.3rem}
  .reading,.paper{grid-template-columns:1fr;gap:1.7rem}
 }
+@media(max-width:46rem){
+ nav{flex-wrap:wrap;gap:.7rem}
+ .menu{justify-content:space-between;flex-basis:100%;gap:.6rem}
+}
 @media(max-width:34rem){
  .plot{padding:1.1rem .6rem}
  .paths{gap:.3rem}
  .paths label{font-size:clamp(.69rem,3.28vw,.86rem)}
  .wrap{width:88%}
- .menu{gap:.5rem;font-size:.83rem}
- nav{flex-wrap:wrap;gap:.7rem}
+ .menu{font-size:.83rem}
  .brand{font-size:1rem}
- .menu{justify-content:space-between;flex-basis:100%;flex-wrap:wrap}
  .status .wrap{grid-template-columns:1fr}
  .status svg{display:none}
  .actions{gap:.65rem}
@@ -156,6 +162,9 @@ footer .links a{font-weight:400;font-size:inherit}
  .example p{grid-column:1}
  .example svg{height:2.25rem;margin-bottom:.8rem}
  .links{column-gap:1rem}
+}
+@media(max-width:28rem){
+ .menu{display:grid;grid-template-columns:auto auto auto;gap:.4rem .7rem}
 }
 @media print{
  body{background:white}
@@ -184,7 +193,8 @@ footer .links a{font-weight:400;font-size:inherit}
     </svg>DeLuca
    </a>
    <div class="menu">
-    <a href="#research">Experiments</a>
+    <a href="#prediction">Prediction</a>
+    <a href="#research">Control</a>
     <a href="#spectral">Spectral control</a>
     <a href="#example-notebooks">Notebooks</a>
     <a href="#reading">Reading</a>
@@ -195,10 +205,10 @@ footer .links a{font-weight:400;font-size:inherit}
    <div>
     <p class="eyebrow">Research archive</p>
     <h1>DeLuca</h1>
-    <p class="lead">Online Learning for Control</p>
-    <p class="description">How well can a controller learn as it acts? DeLuca brings online learning and regret minimization to differentiable simulations in JAX.</p>
+    <p class="lead">Online prediction and control</p>
+    <p class="description">What comes next, and how should we act? DeLuca is a NumPy library for learning to predict and control dynamical systems, one observation at a time.</p>
     <div class="actions">
-     <a class="button" href="#research">Explore experiments <span class="arrow" aria-hidden="true">↓</span></a>
+     <a class="button" href="#prediction">Explore experiments <span class="arrow" aria-hidden="true">↓</span></a>
      <a class="button" href="https://github.com/MinRegret/deluca">Browse code <span class="arrow out" aria-hidden="true"></span></a>
     </div>
    </div>
@@ -257,10 +267,67 @@ footer .links a{font-weight:400;font-size:inherit}
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
     <path d="M2 4h20v5H2zM4 9v11h16V9m-11 4h6"/>
    </svg>
-   <p><strong>The research archive is open for selected updates.</strong> Read the <a href="https://arxiv.org/abs/2102.09968">DeLuca paper</a> for the original design. The public archive includes corrections that can change experimental results. See the <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#scientific-reproducibility">reproducibility notes</a> or consult the <a href="https://github.com/MinRegret/deluca/tree/74ba003fb24cae78f86016f6e1de3aeeff25d89d">original research code</a>.</p>
+   <p><strong>The research archive is open for selected updates.</strong> Read the <a href="https://arxiv.org/abs/2102.09968">DeLuca paper</a> for the original design. Corrections can change experimental results. See the <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#scientific-reproducibility">reproducibility notes</a>, the <a href="https://github.com/MinRegret/deluca/tree/74ba003fb24cae78f86016f6e1de3aeeff25d89d">original research code</a> and the <a href="https://github.com/MinRegret/deluca/tree/jax-archive">JAX archive</a>.</p>
   </div>
  </div>
  <div class="wrap">
+  <section id="prediction" aria-labelledby="prediction-title">
+   <h2 id="prediction-title">Predicting a sequence</h2>
+   <p class="intro">Predict the next output, observe it, then update the predictor. Compare <a href="https://arxiv.org/pdf/2211.09619v9#page=109">online regression (Chapter 9)</a> and spectral filtering with a <a href="https://arxiv.org/pdf/2211.09619v9#page=123">Kalman filter (Chapter 10)</a> that knows the dynamics and noise covariances.</p>
+   <article class="study" id="preconditioning">
+    <div>
+     <p class="eyebrow">Sequence preconditioning</p>
+     <h3>Can the same filter shrink one signal and amplify another?</h3>
+     <p>A degree-five Chebyshev filter combines the latest reading with two earlier ones. The predictor learns to forecast the transformed target</p>
+     <p class="formula"><i>z</i><sub>t</sub> = <i>y</i><sub>t</sub> − 5/4 <i>y</i><sub>t−2</sub> + 5/16 <i>y</i><sub>t−4</sub>.</p>
+     <p>Subtract the two known history terms from the forecast of <i>z</i><sub>t</sub> to recover a forecast of <i>y</i><sub>t</sub>. Both forecasts have exactly the same error.</p>
+     <p class="source"><a href="https://papers.nips.cc/paper_files/paper/2025/hash/9b25312145e55be426ee7071e845cb90-Abstract-Conference.html">Universal Sequence Preconditioning</a><br>Annie Marsden and Elad Hazan · NeurIPS 2025</p>
+     <div class="links">
+      <a class="open" href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/predictors/predicting_a_sequence.ipynb" aria-label="Open Predicting a sequence in Colab">Open in Colab <span class="out" aria-hidden="true"></span></a>
+      <a href="https://github.com/MinRegret/deluca/tree/dev/deluca/predictors">Predictor code <span class="out" aria-hidden="true"></span></a>
+     </div>
+    </div>
+    <figure class="plot">
+     <fieldset>
+      <legend class="plot-title">Choose a signal</legend>
+      <div class="key"><span class="observed">Original signal</span><span class="fitted">Transformed target</span></div>
+      <div class="paths signals">
+       <input type="radio" name="signal" id="constant"><label for="constant"><strong>Constant</strong><span>1/16</span></label>
+       <input type="radio" name="signal" id="alternating"><label for="alternating"><strong>Alternating</strong><span>1/16</span></label>
+       <input type="radio" name="signal" id="rotation" checked><label for="rotation"><strong>Quarter turn</strong><span>41/16</span></label>
+       <svg viewBox="0 0 490 249" role="img" aria-label="Original and transformed readings from rounds zero to twelve. From round four, constant and alternating signals shrink to one sixteenth. The quarter-turn signal grows to forty-one sixteenths.">
+        <path d="M42 20h420M42 74h420M42 146h420M42 200h420" stroke="#bbcdc3"/>
+        <path d="M42 110h420M182 8v204" stroke="#8ba89b" stroke-dasharray="4 4"/>
+        <g text-anchor="end">
+         <text x="34" y="25">2.5</text><text x="34" y="79">1</text><text x="34" y="115">0</text><text x="34" y="151">−1</text><text x="34" y="205">−2.5</text>
+        </g>
+        <g text-anchor="middle">
+         <text x="42" y="230">0</text><text x="112" y="230">2</text><text x="182" y="230">4</text><text x="252" y="230">6</text><text x="322" y="230">8</text><text x="392" y="230">10</text><text x="462" y="230">12</text>
+        </g>
+        <g class="series constant" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+         <path d="M42,74 77,74 112,74 147,74 182,74 217,74 252,74 287,74 322,74 357,74 392,74 427,74 462,74" stroke="#036b61"/>
+         <path d="M42,74 77,74 112,119 147,119 182,107.75 217,107.75 252,107.75 287,107.75 322,107.75 357,107.75 392,107.75 427,107.75 462,107.75" stroke="#b05210" stroke-dasharray="7 4"/>
+        </g>
+        <g class="series alternating" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+         <path d="M42,74 77,146 112,74 147,146 182,74 217,146 252,74 287,146 322,74 357,146 392,74 427,146 462,74" stroke="#036b61"/>
+         <path d="M42,74 77,146 112,119 147,101 182,107.75 217,112.25 252,107.75 287,112.25 322,107.75 357,112.25 392,107.75 427,112.25 462,107.75" stroke="#b05210" stroke-dasharray="7 4"/>
+        </g>
+        <g class="series rotation" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+         <path d="M42,74 77,110 112,146 147,110 182,74 217,110 252,146 287,110 322,74 357,110 392,146 427,110 462,74" stroke="#036b61"/>
+         <path d="M42,74 77,110 112,191 147,110 182,17.75 217,110 252,202.25 287,110 322,17.75 357,110 392,202.25 427,110 462,17.75" stroke="#b05210" stroke-dasharray="7 4"/>
+        </g>
+       </svg>
+      </div>
+     </fieldset>
+     <figcaption>All three signals start at 1. The quarter turn repeats 1, 0, −1, 0. The fractions give the transformed amplitude from round 4 onward. Earlier rounds use zeros for missing history.</figcaption>
+    </figure>
+   </article>
+   <div class="links">
+    <a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/agents/spectral_filtering.ipynb">Spectral filtering in Colab <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/examples/predictors/predicting_a_sequence.ipynb">Prediction notebook <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md#predicting-a-sequence">Results and assumptions <span class="out" aria-hidden="true"></span></a>
+   </div>
+  </section>
   <section id="research" aria-labelledby="research-title">
    <h2 id="research-title">Two sides of online control</h2>
    <p class="intro">Who learns, the controller or the disturbance generator? In both cases, regret measures the gap to the best fixed policy in a chosen class, selected in hindsight. These small simulations illustrate the ideas behind the papers. The figures show results from the notebooks.</p>
@@ -399,7 +466,7 @@ footer .links a{font-weight:400;font-size:inherit}
   <section id="example-notebooks" aria-labelledby="examples-title">
    <div class="heading">
     <h2 id="examples-title">More notebooks</h2>
-    <a href="https://github.com/MinRegret/deluca/blob/dev/CONTRIBUTING.md#run-the-checks">Set up Python 3.12 <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/blob/dev/CONTRIBUTING.md#run-the-full-checks">Set up Python 3.12 <span class="out" aria-hidden="true"></span></a>
    </div>
    <div class="examples" id="example-without-derivatives">
     <a class="example" href="https://github.com/MinRegret/deluca/blob/dev/examples/envs/classic/PlanarQuadrotor_ilqr.ipynb">
@@ -429,7 +496,7 @@ footer .links a{font-weight:400;font-size:inherit}
     <a href="https://colab.research.google.com/github/MinRegret/deluca/blob/dev/examples/tutorials/controller-verification.ipynb">Controller verification in Colab <span class="out" aria-hidden="true"></span></a>
     <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/pendulum_ilqr.ipynb">Pendulum planning <span class="out" aria-hidden="true"></span></a>
     <a href="https://github.com/MinRegret/deluca/blob/dev/examples/agents/LDS_GPC.ipynb">GPC on a switching system <span class="out" aria-hidden="true"></span></a>
-    <a href="https://github.com/MinRegret/deluca/tree/dev/examples">All 26 notebooks <span class="out" aria-hidden="true"></span></a>
+    <a href="https://github.com/MinRegret/deluca/tree/dev/examples">All 28 notebooks <span class="out" aria-hidden="true"></span></a>
     <a href="https://github.com/MinRegret/deluca/blob/dev/VALIDATION.md">What the tests check <span class="out" aria-hidden="true"></span></a>
    </div>
   </section>
